@@ -358,7 +358,8 @@ News banche                            ← pubblica
 
 For fun                                ← pubblica
 ├── Generali Italia                   (generali-italia.html)
-└── Tabata con Angelino               (tabata/ — PWA: manifest, sw.js, icone)
+├── Tabata con Angelino               (tabata/ — PWA: manifest, sw.js, icone)
+└── Mezza maratona sotto 1h30         (mezza-maratona-1h30.html)
 
 Games                                  ← pubblica
 ├── TaxLingo                          (taxlingo.html)
