@@ -1,0 +1,17 @@
+{
+  "name": "Mezza maratona sotto 1h30",
+  "short_name": "Mezza 1h30",
+  "description": "Tabella di 12 settimane per la mezza maratona sotto 1h30, con calendario a ritroso e ritmi calcolati sul tempo obiettivo.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d2462b",
+  "theme_color": "#d2462b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
