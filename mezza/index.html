@@ -52,12 +52,13 @@ input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid
 .weeks a{height:30px;border-radius:5px;background:var(--line);display:grid;place-items:center;font:700 13px "Barlow Condensed",sans-serif;color:var(--mut);text-decoration:none}
 .weeks a.past{background:light-dark(#c9cdd4,#3a3f47);color:var(--bg)}.weeks a.cur{background:var(--red);color:#fff}
 .ladder{display:grid;gap:7px;margin-top:18px}
-.rung{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;align-items:center}
+.rung{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 8em;gap:12px;align-items:center}
 .rung .nm{font-weight:600}.rung .nm small{display:block;color:var(--mut);font-weight:400;font-size:13px}
 .bar{height:26px;border-radius:6px;background:var(--soft);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:6px}
 .rung.g .bar i{background:var(--red)}
-.rung .v{font:700 22px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.rung .v{font:700 22px/1.1 "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}.rung .v small{display:block;font:600 14px Barlow,sans-serif;color:var(--mut)}
+.kh{display:inline-block;font-size:.88em;font-weight:600;color:var(--mut);background:var(--soft);border-radius:6px;padding:0 6px;white-space:nowrap}
 .vol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:16px}
 .vol div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mut)}
 .vol i{width:100%;background:var(--blue);border-radius:5px 5px 0 0;opacity:.85}
@@ -76,7 +77,7 @@ summary .k{margin-left:auto;font:600 15px Barlow,sans-serif;color:var(--mut)}
 .day.rest{color:var(--mut)}
 .day.today{background:var(--today)}
 .day .dt{font:700 17px/1.1 "Barlow Condensed",sans-serif}.day .dt small{display:block;font:400 13px Barlow,sans-serif;color:var(--mut)}
-.day .s b{font-weight:600}.day .s .p{color:var(--blue);font-weight:600;white-space:nowrap}
+.day .s b{font-weight:600}.day .s .p{color:var(--blue);font-weight:600}.nw{white-space:nowrap}
 .day .s ul{margin:4px 0 0;padding-left:18px}.day .s .n{color:var(--mut);font-size:14px}
 .day.race .s b{color:var(--red);font:700 22px "Barlow Condensed",sans-serif}
 .ck{width:28px;height:28px;accent-color:var(--red);margin:4px 0 0 8px;cursor:pointer}
@@ -152,6 +153,7 @@ body.sheet-open .sheet-bg{opacity:1;pointer-events:auto}body.sheet-open .sheet{t
       <h2>I tuoi ritmi</h2>
       <p class="lead">Runner 451 esprime ogni andatura come scarto dalla soglia anaerobica (SAN, il ritmo che tieni per un'ora o in una 10-12 km). Il ritmo gara della tabella è SAN + 10″, quindi dal tuo obiettivo la soglia risulta <b id="sanTxt">4:06/km</b>, circa una 10 km in <b id="tenK">41′</b>.</p>
       <div class="ladder" id="ladder"></div>
+      <p class="lead" style="margin-top:14px">Sul tapis roulant imposta la velocità in km/h indicata sotto ogni ritmo. Con un'inclinazione dell'1% lo sforzo si avvicina a quello della corsa su strada.</p>
     </div>
     <div>
       <h2>Chilometri a settimana</h2>
@@ -181,7 +183,7 @@ body.sheet-open .sheet-bg{opacity:1;pointer-events:auto}body.sheet-open .sheet{t
 <section class="band" style="background:var(--soft)">
   <div class="in">
     <h2>Passaggi di gara</h2>
-    <p class="lead">Ritmo costante a <b id="spPace">4:16</b>/km. Se parti 5″ più veloce nei primi 5 km risparmi solo 25″, ma li paghi dopo il 15°.</p>
+    <p class="lead">Ritmo costante a <b id="spPace">4:16/km, 14,1 km/h</b>. Se parti 5″ più veloce nei primi 5 km risparmi solo 25″, ma li paghi dopo il 15°.</p>
     <div class="splits" id="splits"></div>
   </div>
 </section>
@@ -213,6 +215,9 @@ const DN=['lun','mar','mer','gio','ven','sab','dom'],MN=['gen','feb','mar','apr'
 let done={};try{done=JSON.parse(localStorage.getItem('hm130.done')||'{}')}catch(e){}
 const p=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const hms=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const kh=s=>(3600/s).toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pk=s=>`<span class="nw">${p(s)}/km</span> <span class="kh">${kh(s)} km/h</span>`;
+const pr=(a,b)=>`<span class="nw">${p(a)}–${p(b)}/km</span> <span class="kh">${kh(a)}–${kh(b)} km/h</span>`;
 const dur=s=>{s=Math.round(s);return s<60?s+'″':Math.floor(s/60)+'′'+(s%60?String(s%60).padStart(2,'0')+'″':'')};
 const mins=s=>'circa '+Math.round(s/60)+' min';
 const dist=m=>m>=1000?(m/1000).toLocaleString('it-IT')+' km':m+' m';
@@ -224,18 +229,18 @@ const parseD=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);return m?new Date(+m[
 function sess(x,S,RP){
   const t=x[0],k=x[1];
   if(t==='R')return{h:'<b>Riposo</b>',km:0,rest:1};
-  if(t==='LNT')return{h:`<b>Lento ${k} km</b> · <span class="p">${p(S+30)}–${p(S+40)}/km</span><br><span class="n">${mins(k*(S+35))}, chiudi con 5-6 allunghi da 80 m</span>`,km:k};
-  if(t==='LL')return{h:`<b>Lungo ${k} km</b> · <span class="p">${p(S+40)}–${p(S+50)}/km</span><br><span class="n">${mins(k*(S+45))}, chiudi con 5-6 allunghi da 80 m</span>`,km:k};
-  if(t==='MEDIO')return{h:`<b>Medio ${k} km</b> · <span class="p">${p(S+20)}/km</span><br><span class="n">${mins(k*(S+20))}, dopo 2 km di avvio tranquillo</span>`,km:k};
-  if(t==='PRG'){const q=k/3;return{h:`<b>Progressivo ${k} km</b> · 3 tratti da ${q} km<br><span class="p">${p(S+30)} → ${p(S+20)} → ${p(S+10)}/km</span> <span class="n">· ${mins(q*(3*S+60))}</span>`,km:k}}
+  if(t==='LNT')return{h:`<b>Lento ${k} km</b> · <span class="p">${pr(S+30,S+40)}</span><br><span class="n">${mins(k*(S+35))}, chiudi con 5-6 allunghi da 80 m</span>`,km:k};
+  if(t==='LL')return{h:`<b>Lungo ${k} km</b> · <span class="p">${pr(S+40,S+50)}</span><br><span class="n">${mins(k*(S+45))}, chiudi con 5-6 allunghi da 80 m</span>`,km:k};
+  if(t==='MEDIO')return{h:`<b>Medio ${k} km</b> · <span class="p">${pk(S+20)}</span><br><span class="n">${mins(k*(S+20))}, dopo 2 km di avvio tranquillo</span>`,km:k};
+  if(t==='PRG'){const q=k/3;return{h:`<b>Progressivo ${k} km</b> · 3 tratti da ${q} km<br><span class="p">${p(S+30)} → ${p(S+20)} → ${p(S+10)}/km</span> <span class="kh">${kh(S+30)} → ${kh(S+20)} → ${kh(S+10)} km/h</span> <span class="n">· ${mins(q*(3*S+60))}</span>`,km:k}}
   if(t==='RIP'||t==='RIPG'){
     const g=t==='RIPG';let km=0;
     const li=k.map(([n,d,r])=>{const pc=g?S+10:S+repOff(d),rp=g?S+30:S+50;km+=(n*d+(n-1)*r)/1000;
-      return`<li><b>${n} × ${dist(d)}</b> a <span class="p">${p(pc)}/km</span> (${dur(pc*d/1000)} l'una), recupero ${dist(r)} di corsa a ${p(rp)}/km</li>`}).join('');
+      return`<li><b>${n} × ${dist(d)}</b> a <span class="p">${pk(pc)}</span> (${dur(pc*d/1000)} l'una), recupero ${dist(r)} di corsa a ${pk(rp)}</li>`}).join('');
     return{h:`<b>${g?'Ripetute a ritmo gara':'Ripetute'}</b><ul>${li}</ul><span class="n">Prima 20′ di riscaldamento con allunghi, dopo 1 km lento.</span>`,km};
   }
-  if(t==='FRT')return{h:`<b>Fartlek ${k} km + lento ${x[2]} km</b><br>20″ a <span class="p">${p(S-10)}/km</span> e 40″ a <span class="p">${p(S+40)}/km</span>, poi ${x[2]} km a ${p(S+30)}–${p(S+40)}/km`,km:k+x[2]};
-  if(t==='GARA')return{h:`<b>GARA</b><br><span class="p">${p(RP)}/km</span> per chiudere in ${hms(RP*HM)}. Passa ai 10 km in ${hms(RP*10)}.`,km:HM,race:1};
+  if(t==='FRT')return{h:`<b>Fartlek ${k} km + lento ${x[2]} km</b><br>20″ a <span class="p">${pk(S-10)}</span> e 40″ a <span class="p">${pk(S+40)}</span>, poi ${x[2]} km a ${pr(S+30,S+40)}`,km:k+x[2]};
+  if(t==='GARA')return{h:`<b>GARA</b><br><span class="p">${pk(RP)}</span> per chiudere in ${hms(RP*HM)}. Passa ai 10 km in ${hms(RP*10)}.`,km:HM,race:1};
 }
 
 function render(){
@@ -244,8 +249,8 @@ function render(){
   if(!T||!R)return;
   const RP=T/HM,S=RP-10;
   $('bPace').innerHTML=p(RP)+'<small>/km</small>';$('bTarget').textContent=hms(T);
-  $('bKmh').textContent=(3600/RP).toLocaleString('it-IT',{maximumFractionDigits:1});
-  $('sRace').textContent=dd(R);$('sSan').textContent=p(S);$('sanTxt').textContent=p(S)+'/km';$('tenK').textContent=Math.round(S*10/60)+'′';$('spPace').textContent=p(RP);
+  $('bKmh').textContent=kh(RP);
+  $('sRace').textContent=dd(R);$('sSan').textContent=p(S);$('sanTxt').textContent=p(S)+'/km ('+kh(S)+' km/h)';$('tenK').textContent=Math.round(S*10/60)+'′';$('spPace').textContent=p(RP)+'/km, '+kh(RP)+' km/h';
   const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
   const DAY=864e5,start=new Date(R.getFullYear(),R.getMonth(),R.getDate()-83);
   const di=Math.round((today-start)/DAY),cw=di<0?-1:di>83?12:Math.floor(di/7);
@@ -257,7 +262,7 @@ function render(){
 
   const L=[['Ripetute 200 m','SAN − 40″',S-40],['Ripetute 400-600 m','SAN − 30″',S-30],['Ripetute 800 m','SAN − 15″',S-15],['Ripetute 1 km','SAN − 5″',S-5],['Fartlek, tratto veloce','SAN − 10″',S-10],['Soglia (SAN)','riferimento',S],['Ripetute 2-3 km','SAN + 5″',S+5],['Ritmo gara','SAN + 10″',RP,1],['Medio','SAN + 20″',S+20],['Lento (LNT)','SAN + 30/40″',S+35,0,S+30,S+40],['Lungo','SAN + 40/50″',S+45,0,S+40,S+50],['Recupero','SAN + 50″',S+50]].sort((a,b)=>a[2]-b[2]);
   const fast=L[0][2];
-  $('ladder').innerHTML=L.map(r=>`<div class="rung${r[3]?' g':''}"><div class="nm">${r[0]}<small>${r[1]}</small></div><div class="bar"><i style="width:${(fast/r[2]*100).toFixed(1)}%"></i></div><div class="v">${r[4]?p(r[4])+'–'+p(r[5]):p(r[2])}</div></div>`).join('');
+  $('ladder').innerHTML=L.map(r=>`<div class="rung${r[3]?' g':''}"><div class="nm">${r[0]}<small>${r[1]}</small></div><div class="bar"><i style="width:${(fast/r[2]*100).toFixed(1)}%"></i></div><div class="v">${r[4]?p(r[4])+'–'+p(r[5]):p(r[2])}<small>${r[4]?kh(r[4])+'–'+kh(r[5]):kh(r[2])} km/h</small></div></div>`).join('');
 
   const wk=PLAN.map(w=>w.map(x=>sess(x,S,RP)));
   const tot=wk.map(w=>w.reduce((a,s)=>a+s.km,0)),mx=Math.max(...tot);
