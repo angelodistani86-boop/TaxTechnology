@@ -54,7 +54,7 @@ Il sito è un **hub personale** con tre tipi di contenuto:
 │   └── requirements.txt
 │
 └── .github/workflows/
-    └── banking-update.yml      ← cron Mar/Ven 06:00 UTC, dispatch manuale
+    └── banking-update.yml      ← solo avvio manuale (cron disattivato)
 ```
 
 **Regola importante:** ogni volta che modifichi `index.html`, ricordati di copiarlo su `Index.html` (alcune URL casing-sensitive lo richiedono):
