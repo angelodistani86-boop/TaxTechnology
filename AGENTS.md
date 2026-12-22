@@ -299,7 +299,7 @@ Voce aggiunta in 'Progetti & pagine condivise'. Index sync.
 - ✅ Push diretto su `main` (no PR review formale)
 - ✅ Dashboard Banking = mockup B v3 (3 colonne filtri + drawer mobile)
 - ✅ Agent Python con Claude Sonnet 4.6 (`claude-sonnet-4-6`) per il flusso Banking automatico
-- ✅ Cron Mar/Ven 06:00 UTC (Mar+Ven 08:00 Europe/Rome)
+- ✅ Esecuzione automatica del workflow Banking disattivata (dicembre 2026): resta solo l'avvio manuale
 - ✅ Lingua: tutto in italiano (testi, commit, commenti)
 - ✅ Tono editoriale serio per gli strumenti, leggero/affettuoso per i ritratti
 - ✅ Niente emoji nei file di output (CSS, HTML, JS, MD) salvo richiesta esplicita
