@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Un biglietto di auguri a forma di modulo di pagamento: sei indovinelli tra feste e fisco, a saldo raggiunto arriva il timbro di quietanza.">
+<title>Quietanza degli auguri · Tax Technology PwC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=Caveat:wght@700&family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#c8102e;--paper:#fffefb;--ink:#16202c;--mut:#5d6878;--rule:#b9d2ea;--blue:#1d5fa6;--ok:#127a4a;--red:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.06) 22px 44px);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.form{max-width:820px;margin:0 auto;background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -25px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px clamp(16px,3vw,28px);border-bottom:2px solid var(--blue)}
+.code{font:700 clamp(30px,6vw,46px)/1 "IBM Plex Mono",monospace;color:var(--blue);border:3px solid var(--blue);padding:4px 10px;border-radius:4px}
+.head h1{font:600 clamp(22px,3.2vw,30px)/1.1 Fraunces,Georgia,serif;margin:0}.head h1 em{font-style:italic;color:var(--red)}
+.head p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.year{font:700 15px "IBM Plex Mono",monospace;color:var(--blue);text-align:right}
+.sec{padding:10px clamp(16px,3vw,28px) 4px;font:700 13px "IBM Plex Mono",monospace;color:var(--blue);background:#eef5fc;border-bottom:1px solid var(--rule)}
+.data{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.data div{padding:8px clamp(16px,3vw,28px);font-size:14px;color:var(--mut)}.data b{display:block;color:var(--ink);font:500 16px "IBM Plex Mono",monospace}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 9.5em;gap:12px;padding:12px clamp(16px,3vw,28px);border-bottom:1px solid var(--rule);align-items:start}
+.row .cod{font:700 15px "IBM Plex Mono",monospace;color:var(--blue);padding-top:10px}
+.row .q{font:400 17px/1.45 Fraunces,Georgia,serif}
+.row form{display:flex;gap:6px;margin-top:6px}
+.row input{flex:1;font:500 16px "IBM Plex Mono",monospace;text-transform:uppercase;padding:8px 10px;border:1.5px solid var(--rule);border-radius:4px;min-height:44px;background:#fff;color:var(--ink);width:100%}
+.row input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.row button{font:700 14px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:4px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.row .hint{background:none;color:var(--blue);padding:0;min-height:32px;text-decoration:underline;font-weight:500;margin-top:4px}
+.row .tip{font-size:13.5px;color:var(--mut);margin-top:4px}
+.row .imp{font:700 24px/1.1 Caveat,cursive;text-align:right;padding-top:10px;color:#9aa6b4}
+.row.ok{background:#f2faf5}.row.ok .imp{color:var(--ok)}
+.row .ans{font:700 32px/1 Caveat,cursive;color:var(--blue);margin-top:6px;transform:rotate(-1.5deg);transform-origin:left}
+.row.no input{border-color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px clamp(16px,3vw,28px);border-top:2px solid var(--blue)}
+.tot .l{font:700 14px "IBM Plex Mono",monospace;color:var(--blue)}
+.tot .v{font:700 clamp(30px,5vw,42px)/1 Caveat,cursive;color:var(--blue);text-align:right}
+.meter{height:10px;background:#eef5fc;border-radius:99px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.stamp{position:absolute;left:50%;top:46%;margin-left:min(-150px,-31vw);width:min(300px,62vw);padding:10px;aspect-ratio:1.55;border:5px double var(--red);border-radius:12px;color:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(-12deg) scale(1.6);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s;background:rgba(255,254,251,.85);mix-blend-mode:multiply}
+.stamp b{display:block;font:700 clamp(22px,4vw,30px)/1 "IBM Plex Mono",monospace;letter-spacing:1px}
+.stamp span{font:700 13px "IBM Plex Mono",monospace}
+.done .stamp{opacity:1;transform:rotate(-12deg) scale(1)}
+.note{padding:16px clamp(16px,3vw,28px) 22px;font-size:15px}
+.note h2{font:600 italic 28px/1.1 Fraunces,Georgia,serif;margin:0 0 6px;color:var(--red)}
+.note .sig{font:700 30px/1 Caveat,cursive;color:var(--blue);margin-top:10px}
+.back{display:inline-block;color:#fff;text-decoration:none;font-weight:500;font-size:14px;background:rgba(0,0,0,.2);padding:8px 14px;border-radius:99px;margin-bottom:14px}
+.foot{max-width:820px;margin:14px auto 0;color:#ffe1e5;font-size:13px;text-align:center}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 6.5em}.row .cod{grid-column:1/-1;padding-top:0}.data{grid-template-columns:1fr}.head{grid-template-columns:auto minmax(0,1fr)}.year{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="band">
+  <div style="max-width:820px;margin:0 auto"><a class="back" href="./">&larr; Scegli un altro augurio</a></div>
+  <div class="form" id="form">
+    <div class="head">
+      <div class="code">A24</div>
+      <div><h1>Modello A24 · <em>Quietanza degli auguri</em></h1><p>Compila ogni rigo risolvendo l'indovinello. A saldo raggiunto, gli auguri sono quietanzati.</p></div>
+      <div class="year">PERIODO<br>FESTE</div>
+    </div>
+    <div class="sec">CONTRIBUENTE</div>
+    <div class="data">
+      <div>Codice fiscale<b>CLNTSPCL24D25X000</b></div>
+      <div>Denominazione<b>Cliente speciale</b></div>
+    </div>
+    <div class="sec">SEZIONE AUGURI · CODICE · INDOVINELLO · IMPORTO A CREDITO</div>
+    <div id="rows"></div>
+    <div class="tot">
+      <div><div class="l">SALDO FINALE</div><div class="meter"><i id="meter" style="width:0"></i></div></div>
+      <div class="v" id="tot">0 di 6</div>
+    </div>
+    <div class="note" id="note" hidden>
+      <h2>Quietanzato: buone feste!</h2>
+      <p>Grazie per l'anno passato insieme tra scadenze, modelli e scambi di mail. Per il prossimo vi auguriamo solo crediti, nessun debito, e tutto il tempo per goderveli.</p>
+      <p class="sig">Tax Technology PwC</p>
+    </div>
+    <div class="stamp" aria-hidden="true"><div><b>QUIETANZATO</b><span>TAX TECHNOLOGY PWC · AUGURI</span></div></div>
+  </div>
+  <p class="foot">Modulo di fantasia di Tax Technology PwC: non ha valore fiscale e non va presentato a nessuno.</p>
+</main>
+
+<script>
+{
+const R=[
+ ['NTL','Consegna milioni di pacchi in una sola notte e nessuno gli ha mai chiesto il documento di trasporto.',['BABBONATALE','SANTACLAUS'],'Babbo Natale','Due parole, 11 lettere: barba bianca, vestito rosso.','1 slitta'],
+ ['F24','Il numero che il modello di pagamento più famoso d\'Italia ha in comune con la Vigilia.',['24','VENTIQUATTRO'],'24','È anche il giorno di dicembre in cui si apre il primo regalo.','24 ore libere'],
+ ['BIL','Si chiude a fine anno, sia in contabilità sia con i buoni propositi.',['BILANCIO'],'Bilancio','Otto lettere, inizia per B.','1 pareggio'],
+ ['P.IVA','Quante cifre ha una partita IVA italiana?',['11','UNDICI'],'11','Più di dieci, meno di dodici.','11 sorrisi'],
+ ['DOL','Dolce milanese alto, a cupola, con uvetta e canditi: c\'è chi lo scorpora a fette.',['PANETTONE'],'Panettone','Nove lettere, inizia per P.','1 fetta'],
+ ['31/12','Si stappa a mezzanotte del 31, e a volte anche quando arriva un rimborso.',['SPUMANTE','PROSECCO','CHAMPAGNE','BOLLICINE','FRANCIACORTA'],'Spumante','Fa le bollicine.','1 brindisi']
+];
+const $=id=>document.getElementById(id),norm=s=>s.toUpperCase().normalize('NFD').replace(/[^A-Z0-9]/g,'');
+let ok=[];try{ok=JSON.parse(localStorage.getItem('a24.ok')||'[]')}catch(e){}
+function draw(){
+  $('rows').innerHTML=R.map((r,i)=>{const d=ok.includes(i);return`<div class="row${d?' ok':''}" id="r${i}"><div class="cod">${r[0]}</div><div><div class="q">${r[1]}</div>${d?`<div class="ans">${r[3].toUpperCase()}</div>`:`<form data-i="${i}"><input id="in${i}" aria-label="Risposta rigo ${r[0]}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Versa</button></form><button type="button" class="hint" data-h="${i}">Aiutino</button><div class="tip" id="t${i}" hidden>${r[4]}</div>`}</div><div class="imp">${d?r[5]:'—'}</div></div>`}).join('');
+  const n=ok.length;$('tot').textContent=n===R.length?'AUGURI':n+' di '+R.length;$('meter').style.width=(n/R.length*100)+'%';
+  $('form').classList.toggle('done',n===R.length);$('note').hidden=n!==R.length;
+  try{localStorage.setItem('a24.ok',JSON.stringify(ok))}catch(e){}
+}
+$('rows').addEventListener('submit',e=>{e.preventDefault();const i=+e.target.dataset.i,v=norm($('in'+i).value);
+  if(R[i][2].includes(v)){ok.push(i);draw();const nx=R.findIndex((_,j)=>!ok.includes(j));if(nx>=0)$('in'+nx)?.focus({preventScroll:true})}
+  else{const row=$('r'+i);row.classList.remove('no');void row.offsetWidth;row.classList.add('no')}});
+$('rows').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h)$('t'+h.dataset.h).hidden=false});
+draw();
+}
+</script>
+</body>
+</html>

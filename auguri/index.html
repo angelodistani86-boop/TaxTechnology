@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Auguri di buone feste da Tax Technology PwC: scegli se risolvere un crucipuzzle o compilare la quietanza degli auguri.">
+<title>Auguri di buone feste · Tax Technology PwC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=Caveat:wght@700&family=Inter:wght@400;500;700&family=DM+Sans:wght@700&family=IBM+Plex+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f5;--ink:#1f1e1c;--mut:#6b675e;--red:#b3121f;--blue:#1d5fa6;--gold:#e8b931}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,6vw,72px) max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px))}
+h1{font:600 clamp(36px,6vw,60px)/1.05 Fraunces,Georgia,serif;margin:0 0 10px}
+h1 em{font-style:italic;color:var(--red)}
+.lead{font-size:18px;color:var(--mut);max-width:56ch;margin:0 0 clamp(24px,4vw,40px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,28px)}
+a.card{display:grid;grid-template-rows:auto 1fr;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #e8e4d8;box-shadow:0 24px 50px -28px rgba(31,30,28,.35);transition:transform .2s,box-shadow .2s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -26px rgba(31,30,28,.45)}
+a.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pic{aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden}
+.p1{background:radial-gradient(120% 90% at 50% 0%,#d9303c,#b3121f 55%,#7a0b15)}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:62%;transform:rotate(-4deg)}
+.mini i{aspect-ratio:1;border-radius:6px;background:#f6f1e4;color:#1b2a23;display:grid;place-items:center;font:700 clamp(12px,2.2vw,18px) "DM Sans",sans-serif;font-style:normal}
+.mini i.g{background:var(--gold);color:#3a2a00}.mini i.k{background:#0f6b45;color:#fff}
+.p2{background:#c8102e repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.07) 18px 36px)}
+.sheet{width:70%;background:#fffefb;border-radius:4px;padding:14px 16px;transform:rotate(3deg);box-shadow:0 18px 30px -16px rgba(0,0,0,.5);position:relative}
+.sheet .t{font:700 13px "IBM Plex Mono",monospace;color:var(--blue);border-bottom:2px solid var(--blue);padding-bottom:6px;margin-bottom:6px}
+.sheet .r{display:flex;justify-content:space-between;border-bottom:1px solid #b9d2ea;padding:4px 0;font:700 clamp(16px,2.6vw,22px)/1.1 Caveat,cursive;color:var(--blue)}
+.sheet .r span{font:700 11px "IBM Plex Mono",monospace;color:#5d6878;align-self:center}
+.stamp{position:absolute;right:-6%;bottom:8%;border:4px double #c8102e;color:#c8102e;font:700 clamp(11px,1.8vw,15px) "IBM Plex Mono",monospace;padding:6px 10px;border-radius:8px;transform:rotate(-14deg);background:rgba(255,254,251,.8)}
+.txt{padding:20px 22px 24px}
+.txt h2{font:600 26px/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+.txt p{margin:0;color:var(--mut)}
+.go{display:inline-block;margin-top:14px;font-weight:700;color:var(--red)}
+footer{margin-top:clamp(28px,5vw,48px);padding-top:18px;border-top:1px solid #e8e4d8;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer b{color:var(--ink)}
+@media(max-width:680px){.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Buone feste, <em>con un gioco</em></h1>
+  <p class="lead">Quest'anno gli auguri si sbloccano. Scegli il tuo: un crucipuzzle di parole tra feste e fisco, oppure un modulo da compilare a colpi di indovinelli.</p>
+  <div class="cards">
+    <a class="card" href="crucipuzzle.html">
+      <div class="pic p1" aria-hidden="true"><div class="mini" id="mini"></div></div>
+      <div class="txt"><h2>Il crucipuzzle</h2><p>Dieci parole nascoste nella griglia. Trovale tutte: le lettere rimaste svelano il messaggio.</p><span class="go">Gioca &rarr;</span></div>
+    </a>
+    <a class="card" href="quietanza.html">
+      <div class="pic p2" aria-hidden="true">
+        <div class="sheet"><div class="t">A24 · QUIETANZA AUGURI</div><div class="r">Bilancio <span>1 pareggio</span></div><div class="r">Panettone <span>1 fetta</span></div><div class="r">Spumante <span>1 brindisi</span></div><div class="stamp">QUIETANZATO</div></div>
+      </div>
+      <div class="txt"><h2>La quietanza degli auguri</h2><p>Sei indovinelli, un rigo ciascuno. A saldo raggiunto arriva il timbro con gli auguri.</p><span class="go">Compila &rarr;</span></div>
+    </a>
+  </div>
+  <footer><span>Con gli auguri di <b>Tax Technology PwC</b></span><span>Due minuti di gioco, nessun adempimento.</span></footer>
+</div>
+<script>
+{
+const L="AUGURIPANETTONEBILFESTEATAXTECHPWCRE".split(''),g=new Set([6,7,8,9,10,11,12,13,14]),k=new Set([24,25,26,27,28,29,30,31,32,33]);
+document.getElementById('mini').innerHTML=L.map((c,i)=>`<i class="${g.has(i)?'g':k.has(i)?'k':''}">${c}</i>`).join('');
+}
+</script>
+</body>
+</html>

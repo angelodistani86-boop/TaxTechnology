@@ -359,6 +359,7 @@ News banche                            ← pubblica
 For fun                                ← pubblica
 ├── Generali Italia                   (generali-italia.html)
 ├── Tabata con Angelino               (tabata/ — PWA: manifest, sw.js, icone)
+├── Auguri di buone feste            (auguri/ — scelta + crucipuzzle.html + quietanza.html)
 └── Mezza maratona sotto 1h30         (mezza/ — PWA: manifest, sw.js, icone)
 
 Games                                  ← pubblica
