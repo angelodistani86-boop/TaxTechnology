@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Test dei talenti in dieci minuti: 66 coppie di frasi per scoprire i tuoi cinque punti di forza e il supereroe che li rappresenta.">
+<meta name="description" content="Test dei talenti in dieci minuti: 70 coppie di frasi per scoprire i tuoi cinque punti di forza e il supereroe che li rappresenta.">
 <title>Il tuo superpotere · test dei talenti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600;700&family=Bangers&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf9f5;--paper:#fff;--ink:#1f1e1c;--soft:#3d3a35;--mut:#6b675e;--line:#e8e4d8;--warm:#f5f1e6;--accent:#cc785c;--d0:#e8590c;--d1:#d6336c;--d2:#1c7ed6;--d3:#0c9a73}
+:root{--bg:#faf9f5;--paper:#fff;--ink:#1f1e1c;--soft:#3d3a35;--mut:#6b675e;--line:#e8e4d8;--warm:#f5f1e6;--d1:#d6336c;--d2:#1c7ed6}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,44px) max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
@@ -17,21 +18,25 @@ a.home{display:inline-block;color:var(--mut);text-decoration:none;font-size:14px
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
 h1{font-size:clamp(36px,6vw,60px)}h1 em,h2 em{font-style:italic;color:var(--d1)}
 h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px}
+h3{font-size:21px;margin-bottom:6px}
 p{margin:.5em 0}.lead{font-size:18px;color:var(--soft);max-width:60ch}
 .mut{color:var(--mut)}
-button{font:600 16px Inter,sans-serif;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 22px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--d2);outline-offset:2px}
+button{font:600 16px Inter,sans-serif;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 22px;color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--d2);outline-offset:2px}
 .pri{background:var(--ink);color:#fff}.pri:hover{background:#000}
-.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,56px);align-items:center}
+.ghost{background:transparent;border:1.5px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,56px);align-items:center}
 .squad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.squad div{border-radius:16px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(31,30,28,.4)}
-.squad svg{display:block;width:100%;height:auto}
+.squad div{border-radius:14px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(31,30,28,.5)}
+.squad svg,.card svg,.sil svg{display:block;width:100%;height:auto}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:20px 0}
 .facts b{display:block;font:600 28px/1 Fraunces,serif}
 .facts span{font-size:14px;color:var(--mut)}
-label.nm{display:grid;gap:6px;font-size:14px;color:var(--mut);max-width:320px;margin:16px 0}
-label.nm input{font:500 17px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--mut);max-width:340px;margin:14px 0}
+.fld input{font:500 17px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+.seg{display:inline-flex;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px;width:max-content}
+.seg button{min-height:40px;padding:0 16px;border-radius:9px;background:transparent;font-size:15px}
+.seg button.sel{background:var(--ink);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .note{font-size:13.5px;color:var(--mut);margin-top:18px;max-width:62ch}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
@@ -39,9 +44,10 @@ label.nm input{font:500 17px Inter,sans-serif;padding:11px 12px;border:1.5px sol
 .how b{display:block;margin-bottom:4px}
 
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:14px;color:var(--mut)}
-.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink);transition:width .25s}
-.timer{height:4px;background:transparent;border-radius:99px;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;background:var(--d0);width:0}
-.ask{margin:clamp(22px,4vw,40px) 0 10px;font-size:15px;color:var(--mut);text-align:center}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;position:relative}.prog i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.lv{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+.timer{height:3px;border-radius:99px;overflow:hidden;margin-top:6px}.timer i{display:block;height:100%;background:#f0a868;width:0}
+.ask{margin:clamp(18px,3.5vw,36px) 0 10px;font-size:15px;color:var(--mut);text-align:center}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(12px,2.5vw,24px);align-items:center}
 .st{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);min-height:150px;display:flex;align-items:center;font:600 clamp(18px,2.4vw,22px)/1.35 Fraunces,Georgia,serif;transition:border-color .15s,box-shadow .15s}
 .st.on{border-color:var(--ink);box-shadow:0 10px 24px -14px rgba(31,30,28,.4)}
@@ -55,23 +61,28 @@ label.nm input{font:500 17px Inter,sans-serif;padding:11px 12px;border:1.5px sol
 .legend span:first-child{text-align:left}.legend span:last-child{text-align:right}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:10px}
 .hintk{font-size:13px;color:var(--mut)}
+.mile{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;max-width:720px;margin:clamp(10px,4vw,40px) auto}
+.sil{border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff 0,#ece6d6 70%);box-shadow:inset 0 0 0 1.5px var(--line)}
+.kicker{font:700 13px Inter,sans-serif;color:var(--d1);margin:0 0 6px}
 
 .res{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,48px);align-items:start}
-.card{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(31,30,28,.5);background:#fff}
-.card svg{display:block;width:100%;height:auto}
-.skins{display:flex;gap:8px;align-items:center;margin:14px 0 6px;font-size:14px;color:var(--mut)}
+.card{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(31,30,28,.55);background:#111}
+.opts{display:grid;gap:10px;margin:14px 0 6px}
+.opt{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.skins{display:flex;gap:8px}
 .skins button{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
 .skins button.sel{box-shadow:0 0 0 3px var(--ink)}
-.kicker{font:700 13px Inter,sans-serif;color:var(--d1)}
 .power{font-size:17px;color:var(--soft)}
 .box{border-radius:16px;padding:14px 16px;margin-top:12px}
 .box b{display:block;margin-bottom:2px}
-.k1{background:#fdeee8}.k2{background:#eef4fb}
-.top5{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.k1{background:#fdeee8}.k2{background:#eef4fb}.k3{background:#eef6ee}.k4{background:var(--warm)}
+.top5{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
 .top5 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px}
 .top5 .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px Inter,sans-serif}
 .top5 b{font-family:Fraunces,serif;font-size:19px}
 .top5 small{display:block;color:var(--mut);font-size:14px}
+.tie{font-size:12px;font-weight:600;color:var(--mut);background:var(--warm);border-radius:99px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.evid{margin:8px 0 0;padding-left:1.1em}.evid li{margin:4px 0;font-family:Fraunces,serif;font-size:17px}
 .bars{display:grid;gap:7px;margin-top:14px}
 .bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:14.5px}
 .bar .t{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%;border-radius:99px}
@@ -80,8 +91,17 @@ label.nm input{font:500 17px Inter,sans-serif;padding:11px 12px;border:1.5px sol
 .doms div{border-radius:14px;padding:10px 12px;color:#fff}
 .doms b{display:block;font:600 24px/1 Fraunces,serif}.doms span{font-size:13px}
 section.more{margin-top:clamp(32px,5vw,56px)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.qual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.qual div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.qual b{display:block;font:600 22px/1.1 Fraunces,serif}.qual span{font-size:13.5px;color:var(--mut)}
+.qwarn{font-size:15px;margin-top:10px;color:var(--soft)}
+ol.ref{margin:8px 0 0;padding-left:1.2em}ol.ref li{margin:6px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+details ul{margin:10px 0 0;padding-left:1.1em}details li{margin:6px 0;color:var(--soft)}
 .foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-@media(max-width:760px){.intro,.res{grid-template-columns:1fr}.how{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.st{min-height:0}.scale{justify-content:center;padding:6px 0}.doms{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{width:290px;margin:4px auto 0}.legend .dk{display:none}.legend .mb{display:inline}.bar{grid-template-columns:7.6em minmax(0,1fr) 2.4em}}
+@media(max-width:760px){.intro,.res,.g2{grid-template-columns:1fr}.how{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.st{min-height:0}.scale{justify-content:center;padding:6px 0}.doms{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{width:290px;margin:4px auto 0}.legend .dk{display:none}.legend .mb{display:inline}.bar{grid-template-columns:7.6em minmax(0,1fr) 2.4em}.mile{grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px}.qual{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -95,50 +115,66 @@ section.more{margin-top:clamp(32px,5vw,56px)}
         <h1>Qual è il tuo <em>superpotere</em>?</h1>
         <p class="lead">Un test di dieci minuti per scoprire i tuoi cinque punti di forza. Alla fine ti aspetta il supereroe che rappresenta il tuo talento principale.</p>
         <div class="facts">
-          <div><b>66</b><span>coppie di frasi</span></div>
+          <div><b>70</b><span>coppie di frasi</span></div>
           <div><b>10′</b><span>circa</span></div>
           <div><b>12</b><span>talenti possibili</span></div>
         </div>
-        <label class="nm">Il tuo nome, se vuoi vederlo sulla tessera da supereroe<input id="name" maxlength="24" autocomplete="given-name" placeholder="Per esempio Giulia"></label>
-        <div class="row"><button class="pri" id="start" type="button">Inizia il test</button><button class="ghost" id="resume" type="button" hidden>Riprendi da dove eri</button></div>
+        <label class="fld">Il tuo nome, se vuoi vederlo sulla copertina<input id="name" maxlength="24" autocomplete="given-name" placeholder="Per esempio Giulia"></label>
+        <div class="fld">Il tuo supereroe<div class="seg" id="figI"><button type="button" data-f="m">Uomo</button><button type="button" data-f="f">Donna</button></div></div>
+        <div class="row" style="margin-top:18px"><button class="pri" id="start" type="button">Inizia il test</button><button class="ghost" id="resume" type="button" hidden>Riprendi da dove eri</button></div>
       </div>
       <div class="squad" id="squad" aria-hidden="true"></div>
     </div>
     <div class="how">
       <div><b>Due frasi alla volta</b>Scegli quanto ti descrive di più l'una o l'altra. Se entrambe ti somigliano, scegli comunque quella che senti più tua.</div>
-      <div><b>D'istinto</b>Non pensarci troppo: la barra arancione ti ricorda che dopo 20 secondi stai già ragionando troppo.</div>
-      <div><b>Niente risposte giuste</b>Ogni talento vale quanto gli altri. Conta solo cosa ti viene naturale.</div>
+      <div><b>D'istinto</b>Non c'è un tempo limite. La barra arancione ti segnala solo quando passano 20 secondi: di solito la prima risposta è la più vera.</div>
+      <div><b>Niente risposte giuste</b>Ogni talento vale quanto gli altri. Rispondi pensando a come sei, non a come dovresti essere al lavoro.</div>
     </div>
     <p class="note">Test originale e ludico, ispirato al formato a coppie di frasi dei test sui talenti. Non è uno strumento psicometrico validato e non è collegato a nessun test commerciale. Le risposte restano solo sul tuo dispositivo.</p>
   </section>
 
   <section id="vQuiz" hidden>
-    <div class="top"><span id="qn">Domanda 1 di 66</span><span id="qt">circa 11 minuti</span></div>
+    <div class="top"><span id="qn">Coppia 1 di 70</span><span id="qt">circa 12 minuti</span></div>
     <div class="prog"><i id="pb" style="width:0"></i></div>
+    <div class="lv"><span>Livello 1</span><span>Livello 2</span><span>Livello 3</span></div>
     <div class="timer"><i id="tb"></i></div>
-    <p class="ask">Quale frase ti descrive meglio?</p>
-    <div class="pair">
-      <div class="st" id="sa"></div>
-      <div>
-        <div class="scale" id="scale" role="radiogroup" aria-label="Scegli quanto ti descrive ciascuna frase">
-          <button class="s0" data-v="0" aria-label="Molto più la prima"></button>
-          <button class="s1" data-v="1" aria-label="Un po' più la prima"></button>
-          <button class="s2" data-v="2" aria-label="Neutro"></button>
-          <button class="s3" data-v="3" aria-label="Un po' più la seconda"></button>
-          <button class="s4" data-v="4" aria-label="Molto più la seconda"></button>
+    <div id="qBody">
+      <p class="ask">Quale frase ti descrive meglio?</p>
+      <div class="pair">
+        <div class="st" id="sa"></div>
+        <div>
+          <div class="scale" id="scale" role="radiogroup" aria-label="Scegli quanto ti descrive ciascuna frase">
+            <button class="s0" data-v="0" aria-label="Molto più la prima"></button>
+            <button class="s1" data-v="1" aria-label="Un po' più la prima"></button>
+            <button class="s2" data-v="2" aria-label="Neutro"></button>
+            <button class="s3" data-v="3" aria-label="Un po' più la seconda"></button>
+            <button class="s4" data-v="4" aria-label="Molto più la seconda"></button>
+          </div>
+          <div class="legend"><span><i class="dk">molto questa</i><i class="mb">&uarr; quella sopra</i></span><span>neutro</span><span><i class="dk">molto questa</i><i class="mb">quella sotto &darr;</i></span></div>
         </div>
-        <div class="legend"><span><i class="dk">molto questa</i><i class="mb">&uarr; quella sopra</i></span><span>neutro</span><span><i class="dk">molto questa</i><i class="mb">quella sotto &darr;</i></span></div>
+        <div class="st" id="sb"></div>
       </div>
-      <div class="st" id="sb"></div>
+      <div class="nav"><button class="ghost" id="back" type="button">&larr; Indietro</button><span class="hintk">Da tastiera: tasti da 1 a 5</span></div>
     </div>
-    <div class="nav"><button class="ghost" id="back" type="button">&larr; Indietro</button><span class="hintk">Da tastiera: tasti da 1 a 5</span></div>
+    <div id="mBody" class="mile" hidden>
+      <div class="sil" id="sil"></div>
+      <div>
+        <p class="kicker" id="mK"></p>
+        <h2 id="mT"></h2>
+        <p class="mut" id="mP"></p>
+        <button class="pri" id="mGo" type="button" style="margin-top:10px">Continua</button>
+      </div>
+    </div>
   </section>
 
   <section id="vRes" hidden>
     <div class="res">
       <div>
         <div class="card" id="heroCard"></div>
-        <div class="skins" id="skins"><span>Carnagione</span></div>
+        <div class="opts">
+          <div class="opt"><span>Figura</span><div class="seg" id="figR"><button type="button" data-f="m">Uomo</button><button type="button" data-f="f">Donna</button></div></div>
+          <div class="opt"><span>Carnagione</span><div class="skins" id="skins"></div></div>
+        </div>
         <div class="row" style="margin-top:10px"><button class="pri" id="dl" type="button">Scarica l'immagine</button><button class="ghost" id="copy" type="button">Copia i risultati</button></div>
         <p class="mut" id="msg" style="font-size:14px;min-height:1.4em"></p>
       </div>
@@ -146,16 +182,46 @@ section.more{margin-top:clamp(32px,5vw,56px)}
         <p class="kicker" id="rKick">Il tuo talento principale</p>
         <h2 id="rTitle"></h2>
         <p class="power" id="rPower"></p>
+        <div class="box k4"><b>Le frasi che hai scelto con più convinzione</b><ul class="evid" id="evid"></ul></div>
         <div class="box k1"><b>Kryptonite</b><span id="rKry"></span></div>
         <div class="box k2"><b>Come usarlo al lavoro</b><span id="rTips"></span></div>
         <ol class="top5" id="top5"></ol>
       </div>
     </div>
+
     <section class="more">
       <h2>Tutti i tuoi <em>talenti</em></h2>
-      <p class="mut">Punteggio su 22 per ciascun talento: conta quante volte l'hai scelto nelle sue 11 coppie, e con quanta convinzione.</p>
+      <p class="mut">Punteggio su 22: quante volte hai scelto quel talento nelle sue 11 sfide, e con quanta convinzione. I punteggi sono relativi a te: dicono cosa prevale nel tuo profilo, non quanto talento hai rispetto ad altre persone.</p>
       <div class="doms" id="doms"></div>
+      <p id="domTxt" style="margin-top:12px"></p>
       <div class="bars" id="bars"></div>
+    </section>
+
+    <section class="more">
+      <h2>Dopo il test, il <em>debriefing</em></h2>
+      <div class="g2">
+        <div class="box k3" style="margin:0"><b>La tua sfida della settimana</b><span id="chal"></span></div>
+        <div class="box k4" style="margin:0"><b>I talenti che usi meno</b><span id="low"></span></div>
+      </div>
+      <h3 style="margin-top:22px">Tre domande da farti</h3>
+      <ol class="ref" id="refl"></ol>
+    </section>
+
+    <section class="more">
+      <h2>Quanto fidarti di <em>questo</em> risultato</h2>
+      <div class="qual" id="qual"></div>
+      <p class="qwarn" id="qwarn"></p>
+      <details>
+        <summary>Come è costruito il test</summary>
+        <ul>
+          <li>Il formato riprende quello dei test sui talenti più diffusi: frasi in coppia, scelta forzata, risposta d'istinto, restituzione dei primi cinque. Frasi e talenti sono originali.</li>
+          <li>Ogni talento sfida una volta ciascuno degli altri 11, come in un girone all'italiana, sempre con frasi diverse. Il lato (sopra o sotto, sinistra o destra) è bilanciato a caso.</li>
+          <li>Quattro coppie tornano più avanti a lati invertiti: servono a misurare la coerenza delle risposte e non contano nel punteggio.</li>
+          <li>La scelta forzata riduce la tendenza a dire sì a tutto, ma rende i punteggi relativi: valgono per confrontare i tuoi talenti tra loro, non per confrontarti con altre persone.</li>
+          <li>Durante il test non compare nessun risultato parziale, per non influenzare le risposte successive.</li>
+          <li>Le frasi sono scritte in forma neutra rispetto al genere e, dove possibile, abbinate per desiderabilità: nessuna dovrebbe sembrare la risposta giusta. Il test però non è stato validato su un campione.</li>
+        </ul>
+      </details>
       <div class="row" style="margin-top:24px"><button class="ghost" id="again" type="button">Rifai il test</button></div>
     </section>
   </section>
@@ -165,7 +231,7 @@ section.more{margin-top:clamp(32px,5vw,56px)}
 
 <script>
 (function(){
-var DOM=[['Realizzare','#e8590c'],['Influenzare','#d6336c'],['Relazioni','#1c7ed6'],['Pensiero strategico','#0c9a73']];
+var DOM=[['Realizzare','#e8590c','Trasformi le idee in risultati concreti: per te conta portare a casa.'],['Influenzare','#d6336c','Muovi le persone e fai circolare le idee: per te conta lasciare il segno.'],['Relazioni','#1c7ed6','Tieni insieme le persone e le fai crescere: per te conta il gruppo.'],['Pensiero strategico','#0c9a73','Leggi i dati, immagini scenari, trovi strade nuove: per te conta capire.']];
 var IC={
  check:'M5 12.5l4.5 4.5L19 7',
  gear:'M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M12 2.5v3 M12 18.5v3 M2.5 12h3 M18.5 12h3 M5.3 5.3l2.1 2.1 M16.6 16.6l2.1 2.1 M5.3 18.7l2.1-2.1 M16.6 7.4l2.1-2.1',
@@ -181,155 +247,269 @@ var IC={
  bulb:'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'
 };
 var T=[
- {id:'DET',n:'Determinazione',d:0,h:'Inarrestabile',ic:'check',c:['#d9480f','#2b2d42','#ffd43b'],tag:'Ciò che inizia, finisce.',pw:'Trasformi le liste in cose fatte. La tua energia cresce quando il traguardo è in vista, e il gruppo lo sente.',kr:'Lavori senza una fine chiara e il riposo: rischi di confondere il fare tanto con il fare bene.',tp:['Dai a ogni giornata un traguardo visibile.','Prendi in mano i progetti fermi da tempo: sei tu a sbloccarli.'],
-  s:['Finisco quello che inizio, anche quando diventa noioso.','A fine giornata ho bisogno di vedere qualcosa di concluso.','Una scadenza stretta mi dà energia.','Riesco a restare concentrato a lungo senza distrarmi.','Mi pesa lasciare un lavoro a metà.','Mi fisso obiettivi misurabili, anche nel tempo libero.','Quando c\'è un ostacolo insisto finché non passa.','Preferisco consegnare in anticipo piuttosto che rimandare.','Mi piace misurare quanto ho prodotto.','Le giornate piene mi soddisfano più di quelle tranquille.','Mi dicono spesso che sono instancabile.']},
- {id:'MET',n:'Metodo',d:0,h:'Ingranaggio',ic:'gear',c:['#f08c00','#343a40','#e9ecef'],tag:'Il caos entra, l\'ordine esce.',pw:'Vedi i passaggi dove gli altri vedono confusione e costruisci processi che durano nel tempo.',kr:'Imprevisti e cambi di piano dell\'ultimo minuto.',tp:['Offriti di disegnare il processo quando un lavoro si ripete.','Lascia sempre un margine nel piano per l\'imprevisto.'],
+ {id:'DET',ch:'Scegli tre cose da chiudere entro venerdì e spuntale dove le vedi.',n:'Determinazione',d:0,h:'Inarrestabile',ic:'check',c:['#d9480f','#2b2d42','#ffd43b'],tag:'Ciò che inizia, finisce.',pw:'Trasformi le liste in cose fatte. La tua energia cresce quando il traguardo è in vista, e il gruppo lo sente.',kr:'Lavori senza una fine chiara e il riposo: rischi di confondere il fare tanto con il fare bene.',tp:['Dai a ogni giornata un traguardo visibile.','Prendi in mano i progetti fermi da tempo: sei tu a sbloccarli.'],
+  s:['Finisco quello che inizio, anche quando diventa noioso.','A fine giornata ho bisogno di vedere qualcosa di concluso.','Una scadenza stretta mi dà energia.','Riesco a mantenere la concentrazione a lungo senza distrarmi.','Mi pesa lasciare un lavoro a metà.','Mi fisso obiettivi misurabili, anche nel tempo libero.','Quando c\'è un ostacolo insisto finché non passa.','Preferisco consegnare in anticipo piuttosto che rimandare.','Mi piace misurare quanto ho prodotto.','Le giornate piene mi soddisfano più di quelle tranquille.','Mi dicono spesso che ho energie da vendere.']},
+ {id:'MET',ch:"Prendi un'attività che fai ogni settimana e scrivi la sua procedura in cinque passi.",n:'Metodo',d:0,h:'Ingranaggio',ic:'gear',c:['#f08c00','#343a40','#e9ecef'],tag:'Il caos entra, l\'ordine esce.',pw:'Vedi i passaggi dove gli altri vedono confusione e costruisci processi che durano nel tempo.',kr:'Imprevisti e cambi di piano dell\'ultimo minuto.',tp:['Offriti di disegnare il processo quando un lavoro si ripete.','Lascia sempre un margine nel piano per l\'imprevisto.'],
   s:['Prima di iniziare preparo un piano passo per passo.','Mi viene naturale creare checklist e procedure.','Il disordine nei file e nelle cartelle mi distrae.','Quando una cosa funziona la rendo ripetibile.','Preferisco regole chiare a margini di interpretazione.','Sistemo processi che gli altri danno per scontati.','Mi piace sapere in anticipo come si svolgerà la giornata.','Do un nome preciso a ogni documento che salvo.','Noto subito quando un passaggio è stato saltato.','Mi piace organizzare il lavoro in modo che tutto scorra.','Ottimizzo anche le piccole routine quotidiane.']},
- {id:'AFF',n:'Affidabilità',d:0,h:'Scudo',ic:'shield',c:['#c92a2a','#1d3557','#f1c40f'],tag:'Parola data, parola mantenuta.',pw:'Gli altri sono tranquilli quando il lavoro è nelle tue mani. Sei la garanzia di qualità del gruppo.',kr:'Dire sì a tutto: la tua affidabilità vale di più se scegli cosa promettere.',tp:['Prendi in carico le attività dove un errore costa caro.','Impara a dire "non ora" per proteggere gli impegni già presi.'],
-  s:['Se dico che lo faccio, lo faccio.','Mi sento responsabile dei risultati anche quando non dipendono solo da me.','Ammetto subito un errore e cerco di rimediare.','Mi infastidisce chi non rispetta gli impegni.','Gli altri mi affidano le cose delicate.','Controllo due volte prima di consegnare.','Preferisco promettere meno e mantenere tutto.','Mi sento a disagio a lasciare qualcuno senza risposta.','Rispetto le regole anche quando nessuno controlla.','Tengo fede ai miei valori anche quando costa.','Sono la persona che chiamano quando serve qualcuno su cui contare.']},
- {id:'INI',n:'Iniziativa',d:1,h:'Scintilla',ic:'bolt',c:['#e03131','#212529','#ffd43b'],tag:'Dall\'idea all\'azione in un battito.',pw:'Rompi l\'inerzia: dove gli altri discutono, tu hai già fatto il primo passo.',kr:'Le attese lunghe e le analisi infinite. Attenzione a partire senza chi deve seguirti.',tp:['Fatti affidare l\'avvio dei progetti nuovi.','Affiancati a qualcuno analitico che controlli la rotta.'],
-  s:['Preferisco partire e correggere strada facendo.','Le riunioni che finiscono senza decisioni mi spazientiscono.','Sono spesso il primo a proporre di fare qualcosa.','Un\'idea nuova mi fa venire voglia di provarla subito.','Mi annoio quando si analizza troppo.','Mi piace lanciare progetti da zero.','Prendo decisioni rapide anche con informazioni incomplete.','Mi propongo volontario per le cose nuove.','Rompo gli indugi quando il gruppo esita.','Mi piace mettere in discussione il "si è sempre fatto così".','Imparo facendo, più che leggendo le istruzioni.']},
- {id:'COM',n:'Comunicazione',d:1,h:'Eco',ic:'voice',c:['#c2255c','#22223b','#ffe066'],tag:'Le idee giuste, dette nel modo giusto.',pw:'Dai voce alle idee e le rendi memorabili. Quando parli tu, le cose complicate diventano chiare.',kr:'Parlare prima di aver ascoltato fino in fondo.',tp:['Presenta tu i risultati del gruppo.','Prepara una storia per ogni numero importante.'],
+ {id:'AFF',ch:'Rileggi i tuoi impegni aperti: conferma quelli sicuri, rinegozia quelli a rischio.',n:'Affidabilità',d:0,h:'Scudo',ic:'shield',c:['#c92a2a','#1d3557','#f1c40f'],tag:'Parola data, parola mantenuta.',pw:'Gli altri sono tranquilli quando il lavoro è nelle tue mani. Sei la garanzia di qualità del gruppo.',kr:'Dire sì a tutto: la tua affidabilità vale di più se scegli cosa promettere.',tp:['Prendi in carico le attività dove un errore costa caro.','Impara a dire "non ora" per proteggere gli impegni già presi.'],
+  s:['Se dico che lo faccio, lo faccio.','Mi sento responsabile dei risultati anche quando non dipendono solo da me.','Ammetto subito un errore e cerco di rimediare.','Per me un impegno preso vale come un contratto.','Gli altri mi affidano le cose delicate.','Controllo due volte prima di consegnare.','Preferisco promettere meno e mantenere tutto.','Rispondo a tutti, anche quando la risposta è "non ancora".','Faccio le cose per bene anche quando nessuno controlla.','Tengo fede ai miei valori anche quando costa.','Sono la persona che chiamano quando serve qualcuno su cui contare.']},
+ {id:'INI',ch:'Avvia una cosa che il gruppo rimanda da settimane, anche in piccolo.',n:'Iniziativa',d:1,h:'Scintilla',ic:'bolt',c:['#e03131','#212529','#ffd43b'],tag:'Dall\'idea all\'azione in un battito.',pw:'Rompi l\'inerzia: dove gli altri discutono, tu hai già fatto il primo passo.',kr:'Le attese lunghe e le analisi infinite. Attenzione a partire senza chi deve seguirti.',tp:['Fatti affidare l\'avvio dei progetti nuovi.','Affiancati a qualcuno analitico che controlli la rotta.'],
+  s:['Preferisco partire e correggere strada facendo.','Le riunioni che finiscono senza decisioni mi spazientiscono.','Spesso sono io a proporre di fare qualcosa.','Un\'idea nuova mi fa venire voglia di provarla subito.','Mi annoio quando si analizza troppo.','Mi piace lanciare progetti da zero.','Prendo decisioni rapide anche con informazioni incomplete.','Mi offro per le cose nuove.','Rompo gli indugi quando il gruppo esita.','Mi piace mettere in discussione il "si è sempre fatto così".','Imparo facendo, più che leggendo le istruzioni.']},
+ {id:'COM',ch:'Racconta un risultato del tuo lavoro con una storia di due minuti.',n:'Comunicazione',d:1,h:'Eco',ic:'voice',c:['#c2255c','#22223b','#ffe066'],tag:'Le idee giuste, dette nel modo giusto.',pw:'Dai voce alle idee e le rendi memorabili. Quando parli tu, le cose complicate diventano chiare.',kr:'Parlare prima di aver ascoltato fino in fondo.',tp:['Presenta tu i risultati del gruppo.','Prepara una storia per ogni numero importante.'],
   s:['Mi viene facile spiegare cose complicate in modo semplice.','Mi piace parlare in pubblico.','Uso storie ed esempi per farmi capire.','Scrivere mi aiuta a chiarirmi le idee.','Riesco a convincere gli altri delle mie idee.','Trovo le parole giuste nei momenti delicati.','Mi piace presentare il lavoro del gruppo.','Faccio facilmente conversazione con chi non conosco.','Mi accorgo quando un messaggio non è arrivato e lo riformulo.','Mi piace negoziare.','Mi diverte rendere vivace una riunione.']},
- {id:'LEA',n:'Leadership',d:1,h:'Faro',ic:'star',c:['#a61e4d','#1b1b1e','#fcc419'],tag:'Quando c\'è nebbia, indica la strada.',pw:'Prendi decisioni, dai una direzione e gli altri ti seguono. Nei momenti difficili sei il punto fermo.',kr:'Decidere da solo anche quando serviva coinvolgere gli altri.',tp:['Offriti di guidare i momenti di crisi.','Chiedi il parere del gruppo prima di tracciare la rotta.'],
-  s:['In situazioni confuse prendo in mano la situazione.','Non ho paura di dire una cosa scomoda.','Mi viene naturale dare una direzione al gruppo.','Mi piace avere la responsabilità della decisione finale.','Gli altri mi seguono quando propongo una strada.','Mi piace competere e vincere.','Affronto i conflitti invece di evitarli.','Mi trovo bene a guidare persone più esperte di me.','Fisso standard alti per me e per gli altri.','Mi piace rappresentare il gruppo verso l\'esterno.','Nei momenti di crisi resto lucido e decido.']},
- {id:'EMP',n:'Empatia',d:2,h:'Radar',ic:'heart',c:['#1c7ed6','#5f3dc4','#ffc9c9'],tag:'Sente quello che gli altri non dicono.',pw:'Capti emozioni e tensioni prima che esplodano e fai sentire capite le persone che hai intorno.',kr:'Farti carico delle emozioni altrui fino a stancarti.',tp:['Partecipa ai colloqui delicati con clienti e colleghi.','Proteggi le tue energie con pause vere.'],
-  s:['Capisco come si sente una persona prima che me lo dica.','Mi accorgo subito quando c\'è tensione in una stanza.','Le persone vengono spesso a confidarsi con me.','Mi metto nei panni dell\'altro prima di giudicare.','Ricordo i dettagli personali di chi conosco.','Mi emoziono facilmente per le storie degli altri.','Adatto il mio modo di parlare a chi ho davanti.','Ascolto più di quanto parlo.','Mi interessa più come sta una persona che cosa sta facendo.','Mi viene naturale rassicurare chi è in difficoltà.','Colgo cosa c\'è dietro a una reazione esagerata.']},
- {id:'SQU',n:'Squadra',d:2,h:'Legame',ic:'rings',c:['#1971c2','#0b7285','#ffd43b'],tag:'Insieme è più forte.',pw:'Unisci persone diverse e le fai lavorare bene insieme. Con te un gruppo diventa una squadra.',kr:'Evitare un conflitto necessario pur di mantenere l\'armonia.',tp:['Fai da ponte tra gruppi e funzioni diverse.','Ricorda che un disaccordo detto bene rafforza il gruppo.'],
-  s:['Lavoro meglio in gruppo che da solo.','Cerco il punto d\'accordo quando le posizioni si scontrano.','Mi piace che tutti si sentano inclusi.','Festeggio i successi del gruppo più dei miei.','Creo legami con colleghi di aree diverse.','Mi piace organizzare momenti per stare insieme.','Coinvolgo chi è rimasto in disparte.','Preferisco una decisione condivisa a una imposta.','Riesco a far collaborare persone molto diverse.','Mi viene facile chiedere e offrire aiuto.','Ho una rete di contatti ampia e la curo.']},
- {id:'CRE',n:'Crescita degli altri',d:2,h:'Mentore',ic:'sprout',c:['#1864ab','#2f9e44','#d8f5a2'],tag:'Vede il campione in ognuno.',pw:'Riconosci il potenziale e lo fai fiorire. Le persone migliorano quando lavorano con te.',kr:'Investire tempo su chi non ha voglia di crescere.',tp:['Fatti affidare l\'inserimento dei nuovi arrivati.','Raccogli in una guida quello che spieghi più spesso.'],
+ {id:'LEA',ch:'Nella prossima riunione bloccata, proponi tu una decisione e chiedi un sì o un no.',n:'Leadership',d:1,h:'Faro',ic:'star',c:['#a61e4d','#1b1b1e','#fcc419'],tag:'Quando c\'è nebbia, indica la strada.',pw:'Prendi decisioni, dai una direzione e gli altri ti seguono. Nei momenti difficili sei il punto fermo.',kr:'Decidere da solo anche quando serviva coinvolgere gli altri.',tp:['Offriti di guidare i momenti di crisi.','Chiedi il parere del gruppo prima di tracciare la rotta.'],
+  s:['In situazioni confuse prendo in mano la situazione.','Non ho paura di dire una cosa scomoda.','Mi viene naturale dare una direzione al gruppo.','Mi piace avere la responsabilità della decisione finale.','Gli altri mi seguono quando propongo una strada.','Quando serve, so imporre un ritmo al gruppo.','Affronto i conflitti invece di evitarli.','Mi trovo bene a guidare persone più esperte di me.','Fisso standard alti per me e per gli altri.','Mi piace rappresentare il gruppo verso l\'esterno.','Nei momenti di crisi mantengo la calma e decido.']},
+ {id:'EMP',ch:'Chiedi a un collega "come stai, davvero?" e ascolta senza dare consigli.',n:'Empatia',d:2,h:'Radar',ic:'heart',c:['#1c7ed6','#5f3dc4','#ffc9c9'],tag:'Sente quello che gli altri non dicono.',pw:'Capti emozioni e tensioni prima che esplodano e fai sentire capite le persone che hai intorno.',kr:'Farti carico delle emozioni altrui fino a stancarti.',tp:['Partecipa ai colloqui delicati con clienti e colleghi.','Proteggi le tue energie con pause vere.'],
+  s:['Capisco come si sente una persona prima che me lo dica.','Mi accorgo subito quando c\'è tensione in una stanza.','Le persone vengono spesso a confidarsi con me.','Mi metto nei panni dell\'altro prima di giudicare.','Ricordo i dettagli personali di chi conosco.','Le storie degli altri mi toccano davvero.','Adatto il mio modo di parlare a chi ho davanti.','Ascolto più di quanto parlo.','Mi interessa più come sta una persona che cosa sta facendo.','Mi viene naturale rassicurare chi è in difficoltà.','Colgo cosa c\'è dietro a una reazione esagerata.']},
+ {id:'SQU',ch:'Presenta tra loro due persone che dovrebbero lavorare insieme.',n:'Squadra',d:2,h:'Legame',ic:'rings',c:['#1971c2','#0b7285','#ffd43b'],tag:'Insieme è più forte.',pw:'Unisci persone diverse e le fai lavorare bene insieme. Con te un gruppo diventa una squadra.',kr:'Evitare un conflitto necessario pur di mantenere l\'armonia.',tp:['Fai da ponte tra gruppi e funzioni diverse.','Ricorda che un disaccordo detto bene rafforza il gruppo.'],
+  s:['Lavoro meglio in gruppo che in solitudine.','Cerco il punto d\'accordo quando le posizioni si scontrano.','Mi piace che tutti si sentano inclusi.','Festeggio i successi del gruppo più dei miei.','Creo legami con colleghi di aree diverse.','Mi piace organizzare momenti per stare insieme.','Coinvolgo chi è rimasto in disparte.','Preferisco una decisione condivisa a una imposta.','Riesco a far collaborare persone molto diverse.','Mi viene facile chiedere e offrire aiuto.','Ho una rete di contatti ampia e la curo.']},
+ {id:'CRE',ch:'Dai a qualcuno un riscontro preciso su una cosa che fa bene.',n:'Crescita degli altri',d:2,h:'Mentore',ic:'sprout',c:['#1864ab','#2f9e44','#d8f5a2'],tag:'Vede il campione in ognuno.',pw:'Riconosci il potenziale e lo fai fiorire. Le persone migliorano quando lavorano con te.',kr:'Investire tempo su chi non ha voglia di crescere.',tp:['Fatti affidare l\'inserimento dei nuovi arrivati.','Raccogli in una guida quello che spieghi più spesso.'],
   s:['Mi dà gioia vedere qualcuno migliorare.','Noto il potenziale nelle persone prima degli altri.','Mi piace insegnare quello che so.','Do feedback per far crescere, non per giudicare.','Ho pazienza con chi sta imparando.','Mi piace fare da guida ai nuovi arrivati.','Festeggio i piccoli progressi degli altri.','Penso spesso a come valorizzare i punti forti di un collega.','Preferisco spiegare il perché piuttosto che dare la soluzione.','Mi piace preparare materiali che aiutino gli altri.','Investo tempo nelle persone anche se non porta un risultato subito.']},
- {id:'ANA',n:'Analisi',d:3,h:'Lente',ic:'lens',c:['#087f5b','#212529','#63e6be'],tag:'Nessun dato sfugge.',pw:'Vai alla radice dei problemi e trovi l\'errore che nessuno vedeva. Con te le decisioni poggiano sui fatti.',kr:'Cercare il dato perfetto quando serve una decisione rapida.',tp:['Rivedi tu i numeri prima delle scadenze importanti.','Datti un limite di tempo per ogni analisi.'],
-  s:['Prima di decidere voglio vedere i numeri.','Cerco sempre la causa vera di un problema.','Noto subito un dato che non torna.','Mi piace scomporre un problema in parti.','Diffido delle affermazioni senza prove.','Mi piace lavorare con fogli di calcolo e dati.','Faccio domande precise finché non è tutto chiaro.','Valuto pro e contro prima di scegliere.','Mi piace trovare schemi ricorrenti nei dati.','Risolvere un problema logico mi rilassa.','Preferisco essere esatto piuttosto che veloce.']},
- {id:'VIS',n:'Visione',d:3,h:'Orizzonte',ic:'sun',c:['#0b7285','#f76707','#ffe8cc'],tag:'Vede il domani prima degli altri.',pw:'Immagini scenari, colleghi i puntini e trovi la strada migliore verso un obiettivo grande.',kr:'I dettagli operativi di tutti i giorni.',tp:['Partecipa alla pianificazione dei progetti.','Trasforma ogni visione in tre prossimi passi concreti.'],
+ {id:'ANA',ch:'Prendi una decisione in sospeso e scrivi i tre dati che la sostengono.',n:'Analisi',d:3,h:'Lente',ic:'lens',c:['#087f5b','#212529','#63e6be'],tag:'Nessun dato sfugge.',pw:'Vai alla radice dei problemi e trovi l\'errore che nessuno vedeva. Con te le decisioni poggiano sui fatti.',kr:'Cercare il dato perfetto quando serve una decisione rapida.',tp:['Rivedi tu i numeri prima delle scadenze importanti.','Datti un limite di tempo per ogni analisi.'],
+  s:['Prima di decidere voglio vedere i numeri.','Cerco sempre la causa vera di un problema.','Noto subito un dato che non torna.','Mi piace scomporre un problema in parti.','Diffido delle affermazioni senza prove.','Mi piace lavorare con fogli di calcolo e dati.','Faccio domande precise finché non è tutto chiaro.','Valuto pro e contro prima di scegliere.','Mi piace trovare schemi ricorrenti nei dati.','Risolvere un problema logico mi rilassa.','Preferisco la precisione alla velocità.']},
+ {id:'VIS',ch:'Scrivi come vorresti il tuo lavoro tra tre anni e il primo passo per arrivarci.',n:'Visione',d:3,h:'Orizzonte',ic:'sun',c:['#0b7285','#f76707','#ffe8cc'],tag:'Vede il domani prima degli altri.',pw:'Immagini scenari, colleghi i puntini e trovi la strada migliore verso un obiettivo grande.',kr:'I dettagli operativi di tutti i giorni.',tp:['Partecipa alla pianificazione dei progetti.','Trasforma ogni visione in tre prossimi passi concreti.'],
   s:['Penso spesso a come sarà il mio lavoro tra cinque anni.','Vedo dove porta una strada prima che ci si arrivi.','Mi piace immaginare scenari alternativi.','Collego idee che sembrano lontane tra loro.','Mi entusiasma un progetto con un grande obiettivo.','Individuo presto i rischi di un piano.','Mi piace disegnare la strategia più che curare i dettagli.','Riesco a far vedere agli altri dove possiamo arrivare.','Mi chiedo spesso "e se facessimo diversamente?".','Trovo più strade per arrivare allo stesso risultato.','Mi interessano le tendenze che cambieranno il mio settore.']},
- {id:'CUR',n:'Curiosità',d:3,h:'Prisma',ic:'bulb',c:['#099268','#7048e8','#fff3bf'],tag:'Ogni domanda apre un mondo.',pw:'Impari in fretta, porti idee da altri campi e tieni il gruppo aggiornato sulle novità.',kr:'Saltare da un interesse all\'altro senza chiudere.',tp:['Fai da esploratore dei nuovi strumenti per il gruppo.','Condividi quello che impari in brevi note.'],
-  s:['Mi piace imparare cose nuove anche se non mi servono subito.','Provo subito i nuovi strumenti e le nuove app.','Leggo e mi informo su argomenti molto diversi.','Faccio tante domande per capire come funzionano le cose.','Mi annoio se faccio a lungo la stessa cosa.','Mi piace discutere di idee astratte.','Colleziono spunti, articoli e appunti.','Mi piace seguire corsi e formazione.','Mi entusiasmano le teorie e i concetti nuovi.','Mi perdo volentieri ad approfondire un argomento.','Il mio motto potrebbe essere "vediamo cosa succede se...".']}
+ {id:'CUR',ch:'Dedica trenta minuti a uno strumento nuovo e condividi una scoperta.',n:'Curiosità',d:3,h:'Prisma',ic:'bulb',c:['#099268','#7048e8','#fff3bf'],tag:'Ogni domanda apre un mondo.',pw:'Impari in fretta, porti idee da altri campi e tieni il gruppo aggiornato sulle novità.',kr:'Saltare da un interesse all\'altro senza chiudere.',tp:['Fai da esploratore dei nuovi strumenti per il gruppo.','Condividi quello che impari in brevi note.'],
+  s:['Mi piace imparare cose nuove anche se non mi servono subito.','Provo subito i nuovi strumenti e le nuove app.','Leggo e mi informo su argomenti molto diversi.','Faccio tante domande per capire come funzionano le cose.','Mi piace confrontarmi con chi la pensa diversamente per imparare qualcosa.','Mi piace discutere di idee astratte.','Colleziono spunti, articoli e appunti.','Mi piace seguire corsi e formazione.','Mi entusiasmano le teorie e i concetti nuovi.','Mi perdo volentieri ad approfondire un argomento.','Il mio motto potrebbe essere "vediamo cosa succede se...".']}
 ];
-var SKIN=[['#f6d7c3','#e8b89c'],['#e0ac85','#c98d63'],['#b07850','#93613d'],['#6f4a33','#5a3a26']];
+var SKIN=[['#f6d7c3','#dcae92'],['#e0ac85','#bf8a62'],['#b07850','#8c5a38'],['#6f4a33','#523422']];
+var HAIR=['#8a4b2a','#2b2118','#1c1410','#120d0a'];
+var REFL=['In quale momento dell\'ultimo mese hai usato il tuo talento principale senza nemmeno accorgertene?','Quale attività del tuo lavoro ti pesa di più? Quale dei tuoi cinque talenti potrebbe renderla più leggera?','Chi intorno a te ha i talenti che tu usi meno? Come potreste dividervi il lavoro?'];
 
-/* calendario delle coppie: girone all'italiana a 12, ogni talento una volta per turno */
+/* coppie: girone all'italiana a 12 (66 sfide) + 4 coppie di controllo a lati invertiti */
 function rng(s){return function(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff}}
-var Q=[];(function(){var r=rng(451),p=[0,1,2,3,4,5,6,7,8,9,10,11];
+var Q=[];(function(){var r=rng(451),p=[0,1,2,3,4,5,6,7,8,9,10,11],base=[];
  for(var round=0;round<11;round++){var m=[];for(var i=0;i<6;i++){var a=p[i],b=p[11-i];if(r()<.5){var t=a;a=b;b=t}m.push([a,b,round])}
-  for(var j=m.length-1;j>0;j--){var k=Math.floor(r()*(j+1)),x=m[j];m[j]=m[k];m[k]=x}Q=Q.concat(m);
-  p.splice(1,0,p.pop());}})();
+  for(var j=m.length-1;j>0;j--){var k=Math.floor(r()*(j+1)),x=m[j];m[j]=m[k];m[k]=x}base=base.concat(m);p.splice(1,0,p.pop())}
+ var at=[44,50,56,62],src=[2,9,16,24];
+ base.forEach(function(q,i){Q.push(q);var k=at.indexOf(i);if(k>=0){var b=base[src[k]];Q.push([b[1],b[0],b[2],Q.indexOf(b)])}});
+})();
+var M1=23,M2=47;
 
-var $=function(id){return document.getElementById(id)},st={ans:[],name:'',skin:1,i:0},tStart=0,tRaf=0;
-function save(){try{localStorage.setItem('talenti.v1',JSON.stringify(st))}catch(e){}}
-try{var o=JSON.parse(localStorage.getItem('talenti.v1')||'null');if(o&&o.ans){st=o}}catch(e){}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* ---------- disegno del supereroe ---------- */
+var INK='#15110d',UID=0;
+function shade(h,p){var n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255],f=p<0?0:255,a=Math.abs(p);
+ return '#'+c.map(function(v){v=Math.round((f-v)*a+v);return ('0'+v.toString(16)).slice(-2)}).join('')}
+function mir(d){return d.replace(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g,function(m,x,y){return (400-x)+' '+y})}
+var G={
+ m:{neck:'M187 98 L185 120 L215 120 L213 98 Z',
+  torso:'M201 108 L190 108 C178 112 160 116 146 122 C138 128 136 140 140 152 C144 168 150 184 154 202 C158 220 164 234 166 244 C164 254 160 262 158 270 L201 292 Z',
+  tline:'M146 156 C150 178 156 200 160 216 C164 230 166 240 166 246 C164 256 160 264 158 270',
+  trap:'M190 108 C178 112 160 116 146 122',
+  panel:'M146 156 C150 178 156 200 160 216 C164 230 166 240 166 244 L178 244 C176 226 172 204 166 186 C160 172 154 162 146 156 Z',
+  belt:'M201 240 L166 240 C166 248 164 256 162 263 L201 265 Z',
+  leg:'M162 262 C152 290 148 318 152 348 C150 372 152 396 158 420 L190 420 C192 396 194 372 190 350 C194 326 198 304 201 292 Z',
+  boot:'M150 372 C148 394 152 412 156 422 C146 428 136 434 138 444 L194 444 C196 432 192 422 192 412 C194 396 194 384 192 372 C178 377 162 377 150 372 Z',
+  arm:'M146 120 C128 120 116 134 116 154 C110 174 102 194 100 212 C98 228 120 244 146 258 L160 242 C146 232 134 222 130 208 C136 192 146 176 152 158 C152 140 150 128 146 120 Z',
+  glove:'M103 220 C104 232 122 246 146 258 L160 242 C148 236 138 228 132 218 C122 222 112 223 103 220 Z',
+  fist:'M142 240 C150 234 166 238 169 249 C170 260 160 266 148 263 C142 258 140 248 142 240 Z',
+  shad:['M140 152 C144 168 150 184 154 202 C158 220 164 234 166 244 L172 244 C168 226 160 200 152 176 C148 166 144 158 140 152 Z','M152 146 C160 166 182 172 199 166 L199 174 C180 180 160 170 152 146 Z','M190 350 C194 326 198 304 201 292 L194 300 C190 320 186 334 184 350 Z'],
+  lines:['M118 166 C126 160 138 158 148 160','M114 178 C120 190 120 200 112 208','M152 146 C160 166 182 172 199 166','M186 185 Q193 188 199 185','M185 203 Q192 206 199 203','M185 221 Q192 224 199 221','M185 176 C182 196 182 216 186 238','M164 196 C168 210 170 224 168 238','M168 292 C164 312 166 330 174 344','M168 353 Q178 358 188 353','M160 382 C164 392 166 402 164 410','M190 114 C186 122 176 128 160 130'],
+  center:['M200 170 L200 238','M200 130 L200 160'],
+  ash:'M152 158 C146 176 136 192 130 208 L123 205 C131 190 139 174 145 159 Z M116 154 C120 166 132 170 148 162 L150 158 C136 164 124 162 116 154 Z',
+  alines:['M121 140 C128 134 138 132 146 134','M106 196 C112 204 118 210 126 212'],
+  hl:['M124 132 C118 140 116 150 117 160','M160 134 C170 129 182 129 192 132','M157 298 C153 316 153 332 157 344','M170 180 C168 196 168 212 170 228','M108 186 C106 196 104 204 103 212']},
+ f:{neck:'M191 98 L189 120 L211 120 L209 98 Z',
+  torso:'M201 110 L191 110 C181 114 166 118 154 124 C148 130 147 142 150 154 C154 170 160 188 166 206 C170 220 174 232 174 244 C168 254 160 264 156 274 L201 294 Z',
+  tline:'M152 160 C156 178 162 194 168 210 C172 222 174 234 174 246 C168 256 160 266 156 274',
+  trap:'M191 110 C181 114 166 118 154 124',
+  panel:'M152 160 C156 178 162 194 168 210 C172 222 174 234 174 244 L184 244 C182 228 178 210 172 194 C166 180 160 168 152 160 Z',
+  belt:'M201 238 L174 238 C172 248 168 256 164 263 L201 265 Z',
+  leg:'M160 266 C148 298 148 326 154 352 C152 376 156 398 162 420 L190 420 C192 396 194 374 190 352 C194 328 198 306 201 294 Z',
+  boot:'M154 366 C152 390 156 410 160 422 C152 428 146 434 148 444 L192 444 C194 432 192 422 192 412 C194 396 194 382 192 366 C178 371 166 371 154 366 Z',
+  arm:'M154 122 C140 122 130 134 130 152 C124 172 116 194 114 212 C112 226 130 242 150 254 L162 240 C150 232 142 222 140 210 C146 194 152 178 156 160 C157 142 156 130 154 122 Z',
+  glove:'M117 222 C118 232 132 244 150 254 L162 240 C152 234 146 228 142 220 C134 224 126 225 117 222 Z',
+  fist:'M146 238 C154 233 167 237 170 247 C171 257 162 262 152 260 C146 255 144 246 146 238 Z',
+  shad:['M150 154 C154 170 160 188 166 206 C170 220 174 232 174 244 L180 244 C176 226 168 202 160 180 C156 168 152 160 150 154 Z','M156 148 C160 170 180 178 199 170 L199 178 C178 184 160 172 156 148 Z','M190 352 C194 328 198 306 201 294 L194 302 C190 322 186 336 184 352 Z'],
+  lines:['M132 164 C140 158 150 157 156 160','M156 148 C160 170 180 178 199 170','M189 196 C186 210 186 222 189 234','M168 300 C165 318 167 334 174 346','M170 357 Q179 361 188 357','M191 116 C186 122 178 126 166 128'],
+  center:['M200 180 L200 230'],
+  ash:'M156 160 C150 178 144 194 140 210 L134 207 C140 192 146 176 150 161 Z',
+  alines:['M134 142 C140 137 148 135 154 137'],
+  hl:['M138 134 C132 142 130 152 131 160','M164 140 C172 136 182 136 191 139','M160 304 C156 322 157 336 160 348','M120 190 C118 198 116 206 116 212'],
+  hair:'M212 58 C248 50 268 84 260 124 C256 154 266 180 282 198 C250 194 232 164 232 134 C232 104 226 82 212 68 Z'}
+};
+var HEAD={face:'M200 56 C216 56 225 68 225 82 C225 92 222 100 215 105 C210 109 205 111 200 111 C195 111 190 109 185 105 C178 100 175 92 175 82 C175 68 184 56 200 56 Z',
+ jaw:'M216 90 C221 99 214 108 202 110.5 C210 105 215 98 216 90 Z',
+ cowl:'M200 45 C221 45 230 61 229 80 L228 93 C222 89 214 87 208 91 L200 96 L192 91 C186 87 178 89 172 93 L171 80 C170 61 179 45 200 45 Z',
+ crest:'M200 45 L207 46.5 L203.5 74 L200 79 L196.5 74 L193 46.5 Z',
+ eye:'M177 79 L195 82.5 L193 88 L180 86 Z'};
+var SPARK=[[66,112],[336,92],[92,300],[318,256],[52,214],[350,330],[300,150],[110,190]];
+function star(x,y,r){return 'M'+x+' '+(y-r)+' L'+(x+r*.25)+' '+(y-r*.25)+' L'+(x+r)+' '+y+' L'+(x+r*.25)+' '+(y+r*.25)+' L'+x+' '+(y+r)+' L'+(x-r*.25)+' '+(y+r*.25)+' L'+(x-r)+' '+y+' L'+(x-r*.25)+' '+(y-r*.25)+' Z'}
+var BG=[['#fff6d6','#ffc078','#e8590c','#3b1022'],['#f0fbff','#a5d8ff','#1864ab','#0b1530']],CITYC=['#2a0f1c','#0a1328'];
+var CITY=[[0,46,120],[40,30,165],[68,52,96],[116,26,140],[138,40,108],[246,36,150],[280,52,100],[328,30,175],[354,46,122]];
 
-function hero(t,skin,name,small){
- var c=t.c,sk=SKIN[skin],id=t.id+(small?'s':'')+skin,dc=DOM[t.d][1],rays='';
- for(var i=0;i<18;i++){var a1=i*20*Math.PI/180,a2=(i*20+10)*Math.PI/180;rays+='M200 230L'+(200+600*Math.cos(a1)).toFixed(0)+' '+(230+600*Math.sin(a1)).toFixed(0)+'L'+(200+600*Math.cos(a2)).toFixed(0)+' '+(230+600*Math.sin(a2)).toFixed(0)+'Z'}
- var H=small?440:560;
- var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 '+H+'" role="img" aria-label="Supereroe '+esc(t.h)+'">'+
- '<defs><radialGradient id="bg'+id+'" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#fff8e1"/><stop offset="1" stop-color="'+dc+'"/></radialGradient>'+
- '<linearGradient id="cp'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[1]+'"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></linearGradient>'+
- '<pattern id="dt'+id+'" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#000" opacity=".12"/></pattern>'+
- '<clipPath id="cl'+id+'"><rect width="400" height="'+H+'"/></clipPath></defs>'+
- '<g clip-path="url(#cl'+id+')"><rect width="400" height="'+H+'" fill="url(#bg'+id+')"/><path d="'+rays+'" fill="#fff" opacity=".22"/><rect width="400" height="440" fill="url(#dt'+id+')"/>'+
- '<ellipse cx="200" cy="452" rx="120" ry="16" fill="#000" opacity=".22"/>'+
+function hero(t,o){
+ o=o||{};var small=o.small,sil=o.sil,f=o.fig==='f'?'f':'m',g=G[f],id='h'+(UID++),
+  c=t.c.slice(),sk=SKIN[o.skin==null?1:o.skin],hair=HAIR[o.skin==null?1:o.skin],dc=DOM[t.d][1],ink=INK;
+ if(sil){c=['#2c2926','#2c2926','#2c2926'];sk=['#2c2926','#2c2926'];hair='#2c2926';ink='#2c2926'}
+ var n0=parseInt(t.c[0].slice(1),16),warm=(n0>>16)>(n0&255)?1:0,H=small||sil?450:575,S='stroke="'+ink+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"',L='stroke="'+ink+'" stroke-width="1.9" stroke-linecap="round" fill="none" opacity=".7"',W='stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"';
+ function both(d,a){return '<path d="'+d+'" '+a+'/><path d="'+mir(d)+'" '+a+'/>'}
+ var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 '+H+'" role="img" aria-label="Supereroe '+esc(t.h)+'"><defs>'+
+  '<radialGradient id="bg'+id+'" cx="50%" cy="34%" r="78%">'+BG[warm].map(function(x,k){return '<stop offset="'+[0,.25,.62,1][k]+'" stop-color="'+x+'"/>'}).join('')+'</radialGradient>'+
+  '<radialGradient id="au'+id+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="'+c[2]+'" stop-opacity=".35"/><stop offset="1" stop-color="'+c[2]+'" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="cp'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+shade(c[1],-.5)+'"/></linearGradient>'+
+  '<linearGradient id="lx'+id+'" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="290" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>'+
+  '<pattern id="dt'+id+'" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#000" opacity=".16"/></pattern>'+
+  '<pattern id="wn'+id+'" width="9" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3.5" height="5" fill="#ffe38a" opacity=".55"/></pattern>'+
+  '<clipPath id="cl'+id+'"><rect width="400" height="'+H+'" rx="0"/></clipPath>'+
+  '<clipPath id="bd'+id+'">'+[g.torso,mir(g.torso),g.leg,mir(g.leg),g.arm,mir(g.arm),g.boot,mir(g.boot),g.neck].map(function(d){return '<path d="'+d+'"/>'}).join('')+'</clipPath></defs><g clip-path="url(#cl'+id+')">';
+ if(!sil){
+  var rays='';for(var i=0;i<24;i++){var a1=i*15*Math.PI/180,a2=(i*15+7)*Math.PI/180;rays+='M200 190L'+(200+700*Math.cos(a1)).toFixed(0)+' '+(190+700*Math.sin(a1)).toFixed(0)+'L'+(200+700*Math.cos(a2)).toFixed(0)+' '+(190+700*Math.sin(a2)).toFixed(0)+'Z'}
+  var city=CITY.map(function(b){return '<rect x="'+b[0]+'" y="'+(452-b[2])+'" width="'+b[1]+'" height="'+b[2]+'"/>'}).join('');
+  s+='<rect width="400" height="'+H+'" fill="url(#bg'+id+')"/><path d="'+rays+'" fill="#fff" opacity=".16"/>'+
+   '<g fill="'+CITYC[warm]+'">'+city+'</g><g fill="url(#wn'+id+')">'+city+'</g>'+
+   '<rect y="430" width="400" height="30" fill="'+CITYC[warm]+'"/><rect width="400" height="452" fill="url(#dt'+id+')"/>'+
+   '<ellipse cx="200" cy="200" rx="150" ry="190" fill="url(#au'+id+')"/>'+
+   '<ellipse cx="200" cy="446" rx="110" ry="12" fill="#000" opacity=".4"/>';
+ }
  /* mantello */
- '<path d="M146 150 C120 230 104 330 92 438 C120 428 140 446 166 436 C190 446 212 446 236 436 C262 446 282 428 310 438 C298 330 282 230 254 150 Z" fill="url(#cp'+id+')"/>'+
- '<path d="M146 150 C132 220 124 300 118 380" stroke="#fff" stroke-opacity=".15" stroke-width="5" fill="none"/>'+
- /* gambe e stivali */
- '<path d="M172 296 L164 420 L192 420 L198 300 Z" fill="'+c[0]+'"/><path d="M228 296 L236 420 L208 420 L202 300 Z" fill="'+c[0]+'"/>'+
- '<path d="M216 300 L212 420 L236 420 L228 296 Z" fill="#000" opacity=".14"/>'+
- '<path d="M160 392 h34 v34 q0 8 -8 8 h-34 q-6 0 -4 -6 q4 -10 12 -12 z" fill="'+c[1]+'"/><path d="M206 392 h34 l0 30 q10 2 12 8 q2 4 -4 4 h-34 q-8 0 -8 -8 z" fill="'+c[1]+'"/>'+
- /* braccia sui fianchi */
- '<path d="M150 162 Q112 200 118 236 Q124 262 162 276" stroke="'+c[0]+'" stroke-width="28" fill="none" stroke-linecap="round"/>'+
- '<path d="M250 162 Q288 200 282 236 Q276 262 238 276" stroke="'+c[0]+'" stroke-width="28" fill="none" stroke-linecap="round"/>'+
- '<path d="M262 178 Q284 208 280 236" stroke="#000" stroke-opacity=".14" stroke-width="12" fill="none" stroke-linecap="round"/>'+
- '<circle cx="164" cy="276" r="15" fill="'+c[2]+'"/><circle cx="236" cy="276" r="15" fill="'+c[2]+'"/>'+
- '<path d="M118 232 l-6 22 l18 4 z" fill="'+c[2]+'" opacity=".0"/>'+
- /* busto */
- '<path d="M150 150 Q200 136 250 150 Q262 168 254 206 Q246 250 232 300 L168 300 Q154 250 146 206 Q138 168 150 150 Z" fill="'+c[0]+'"/>'+
- '<path d="M226 150 Q250 150 254 170 Q256 210 244 250 Q238 276 232 300 L214 300 Q232 230 226 150 Z" fill="#000" opacity=".14"/>'+
- '<path d="M158 156 Q170 150 182 150" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>'+
- /* cintura */
- '<rect x="164" y="284" width="72" height="18" rx="4" fill="'+c[1]+'"/><rect x="189" y="282" width="22" height="22" rx="5" fill="'+c[2]+'"/>'+
- /* collo e testa */
- '<rect x="186" y="128" width="28" height="26" rx="8" fill="'+sk[1]+'"/>'+
- '<circle cx="200" cy="100" r="38" fill="'+sk[0]+'"/>'+
- '<path d="M218 72 A38 38 0 0 1 222 128 Q232 100 218 72 Z" fill="'+sk[1]+'" opacity=".7"/>'+
- '<path d="M162 96 Q160 58 200 56 Q242 56 240 98 Q232 76 214 74 Q196 86 170 80 Q164 86 162 96 Z" fill="#2b2118"/>'+
- '<path d="M164 94 Q200 82 236 94 L234 112 Q218 106 200 110 Q182 106 166 112 Z" fill="'+c[1]+'"/>'+
- '<ellipse cx="184" cy="100" rx="7.5" ry="5" fill="#fff"/><ellipse cx="216" cy="100" rx="7.5" ry="5" fill="#fff"/>'+
- '<circle cx="185" cy="100.5" r="2.6" fill="#1f1e1c"/><circle cx="217" cy="100.5" r="2.6" fill="#1f1e1c"/>'+
- '<path d="M188 120 Q200 129 212 120" stroke="#5a3a26" stroke-width="3" fill="none" stroke-linecap="round"/>'+
- /* emblema */
- '<circle cx="200" cy="208" r="33" fill="'+c[2]+'" stroke="'+c[1]+'" stroke-width="5"/>'+
- '<g transform="translate(176 184) scale(2)"><path d="'+IC[t.ic]+'" fill="none" stroke="'+c[1]+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>';
- if(!small){
-  s+='<rect y="440" width="400" height="120" fill="#1f1e1c"/>'+
-  '<text x="200" y="486" text-anchor="middle" font-family="Bangers, Impact, \'Arial Black\', sans-serif" font-size="44" letter-spacing="2" fill="'+c[2]+'">'+esc(t.h.toUpperCase())+'</text>'+
-  '<text x="200" y="514" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">'+(name?esc(name)+' · ':'')+'superpotere: '+esc(t.n.toLowerCase())+'</text>'+
-  '<text x="200" y="540" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#cfc8b8">'+esc(t.tag)+'</text>';
+ s+='<path d="M150 118 C120 190 84 300 56 434 C92 420 118 444 150 428 C182 446 216 440 244 430 C278 444 312 424 348 412 C322 300 292 190 250 118 Z" fill="url(#cp'+id+')" '+S+'/>'+
+  '<path d="M250 118 C292 190 322 300 348 412 C332 405 318 399 304 402 C296 300 276 200 250 118 Z" fill="'+shade(c[1],-.45)+'" '+S+'/>'+
+  '<path d="M150 132 C132 220 112 320 98 420 M182 300 C178 360 176 400 178 432" '+L+'/>';
+ if(f==='f')s+='<path d="'+g.hair+'" fill="'+hair+'" '+S+'/><path d="M236 110 C238 140 250 168 268 186" '+L+'/>';
+ s+='<path d="'+g.neck+'" fill="'+shade(c[0],-.15)+'" '+S+'/>'+
+  both(g.leg,'fill="'+c[0]+'" '+S)+both(g.boot,'fill="'+c[1]+'" '+S)+
+  both(g.torso,'fill="'+c[0]+'"')+both(g.tline,S+' fill="none"')+both(g.trap,S+' fill="none"')+
+  both(g.panel,'fill="'+c[1]+'" '+S)+
+  both(g.shad.join(' '),'fill="#000" opacity=".16"')+
+  both(g.belt,'fill="'+c[1]+'"')+'<path d="'+g.belt.replace(/ Z$/,'')+'" '+S+' fill="none"/><path d="'+mir(g.belt).replace(/ Z$/,'')+'" '+S+' fill="none"/>'+
+  '<rect x="187" y="236" width="26" height="31" rx="5" fill="'+c[2]+'" '+S+'/><rect x="193" y="243" width="14" height="17" rx="2" fill="none" stroke="'+ink+'" stroke-width="1.6" opacity=".6"/>'+
+  both(g.lines.join(' '),L)+'<path d="'+g.center.join(' ')+'" '+L+'/>'+
+  '<path d="M200 124 L224 132 L220 160 L200 175 L180 160 L176 132 Z" fill="'+c[2]+'" '+S+'/>'+
+  '<path d="M200 130 L218 136 L215 158 L200 169 L185 158 L182 136 Z" fill="none" stroke="'+ink+'" stroke-width="1.4" opacity=".35"/>'+
+  (sil?'<text x="200" y="162" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="30" fill="#f5f1e6">?</text>':'<g transform="translate(185.6 136.6) scale(1.2)"><path d="'+IC[t.ic]+'" fill="none" stroke="'+ink+'" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>')+
+  both(g.arm,'fill="'+c[0]+'" '+S)+both(g.glove,'fill="'+c[1]+'" '+S)+both(g.fist,'fill="'+c[1]+'" '+S)+both(g.ash,'fill="#000" opacity=".2"')+both(g.alines.join(' '),L)+(sil?'':'<path d="'+g.hl.join(' ')+'" '+W+'/>');
+ if(!sil)s+='<rect width="400" height="452" fill="url(#lx'+id+')" clip-path="url(#bd'+id+')"/>';
+ /* testa */
+ s+='<g transform="translate(200 112) scale(.84) translate(-200 -112)"><path d="'+HEAD.face+'" fill="'+sk[0]+'" '+S+'/><path d="'+HEAD.jaw+'" fill="'+sk[1]+'"/>'+
+  '<path d="'+HEAD.cowl+'" fill="'+c[1]+'" '+S+'/><path d="'+HEAD.crest+'" fill="'+c[0]+'"/>'+
+  '<path d="M222 56 C228 66 229 78 228 92 L222 89 C224 78 224 66 222 56 Z" fill="#000" opacity=".2"/>'+
+  both(HEAD.eye,'fill="#fff" stroke="'+ink+'" stroke-width="2"')+
+  (f==='f'?'<path d="M192.5 101 Q200 98 207.5 101 Q200 105.5 192.5 101 Z" fill="'+(sil?ink:'#a8434a')+'" stroke="'+ink+'" stroke-width="1"/>':'<path d="M191 101 Q200 104 209 100" stroke="'+ink+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M197 107 Q200 108 203 107" '+L+'/>')+'</g>';
+ if(!sil)s+=SPARK.map(function(p,k){return '<path d="'+star(p[0],p[1],k%2?7:11)+'" fill="'+c[2]+'" stroke="'+ink+'" stroke-width="1.2"/>'}).join('');
+ if(!small&&!sil){
+  s+='<rect x="14" y="14" width="64" height="58" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+
+   '<text x="46" y="38" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="11" fill="'+INK+'">N.</text>'+
+   '<text x="46" y="64" text-anchor="middle" font-family="Bangers,Impact,\'Arial Black\',sans-serif" font-size="30" fill="'+dc+'">1</text>'+
+   '<rect y="452" width="400" height="123" fill="'+INK+'"/><rect y="452" width="400" height="5" fill="'+c[2]+'"/>'+
+   '<text x="200" y="500" text-anchor="middle" font-family="Bangers, Impact, \'Arial Black\', sans-serif" font-size="46" letter-spacing="2" fill="'+c[2]+'">'+esc(t.h.toUpperCase())+'</text>'+
+   '<text x="200" y="527" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">'+(o.name?esc(o.name)+' · ':'')+'superpotere: '+esc(t.n.toLowerCase())+'</text>'+
+   '<text x="200" y="552" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="15" fill="#cfc8b8">'+esc(t.tag)+'</text>';
  }
  return s+'</g></svg>';
 }
 
+/* ---------- stato e flusso ---------- */
+var $=function(id){return document.getElementById(id)},st={ans:[],tm:[],ms:{},name:'',skin:1,fig:'m',i:0},tStart=0,tRaf=0;
+function save(){try{localStorage.setItem('talenti.v2',JSON.stringify(st))}catch(e){}}
+try{var o=JSON.parse(localStorage.getItem('talenti.v2')||'null');if(o&&o.ans){st=o;st.tm=st.tm||[];st.ms=st.ms||{};st.fig=st.fig||'m'}}catch(e){}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function seg(el,v){[].forEach.call($(el).children,function(b){b.classList.toggle('sel',b.dataset.f===v);b.setAttribute('aria-pressed',b.dataset.f===v)})}
+
 function show(v){['vIntro','vQuiz','vRes'].forEach(function(x){$(x).hidden=x!==v});window.scrollTo(0,0)}
+function squad(){var ids=[0,3,6,9,4,11];$('squad').innerHTML=ids.map(function(i,k){return '<div>'+hero(T[i],{small:true,skin:[0,1,2,3,1,2][k],fig:k%2?'f':'m'})+'</div>'}).join('')}
 function intro(){
- $('squad').innerHTML=[0,3,6,9,4,11].map(function(i){return '<div>'+hero(T[i],[0,1,2,3,1,2][[0,3,6,9,4,11].indexOf(i)],'',true)+'</div>'}).join('');
- $('name').value=st.name||'';
+ squad();$('name').value=st.name||'';seg('figI',st.fig);
  var n=st.ans.filter(function(a){return a!=null}).length;
  $('resume').hidden=!(n>0&&n<Q.length);
  show('vIntro');
 }
 function tick(){var e=(performance.now()-tStart)/20000;$('tb').style.width=Math.min(100,e*100)+'%';if(e<1)tRaf=requestAnimationFrame(tick)}
 function ask(){
+ $('qBody').hidden=false;$('mBody').hidden=true;
  var q=Q[st.i],a=T[q[0]],b=T[q[1]];
  $('sa').textContent=a.s[q[2]];$('sb').textContent=b.s[q[2]];
- $('qn').textContent='Domanda '+(st.i+1)+' di '+Q.length;
+ $('qn').textContent='Coppia '+(st.i+1)+' di '+Q.length;
  var left=Math.ceil((Q.length-st.i)*10/60);$('qt').textContent=left<=1?'meno di un minuto':'circa '+left+' minuti';
  $('pb').style.width=(st.i/Q.length*100)+'%';
- var v=st.ans[st.i];[].forEach.call($('scale').children,function(b){b.classList.toggle('sel',+b.dataset.v===v);b.setAttribute('aria-checked',+b.dataset.v===v)});
+ var v=st.ans[st.i];[].forEach.call($('scale').children,function(x){x.classList.toggle('sel',+x.dataset.v===v);x.setAttribute('aria-checked',+x.dataset.v===v)});
  $('sa').classList.toggle('on',v===0||v===1);$('sb').classList.toggle('on',v===3||v===4);
- $('back').disabled=st.i===0;$('back').style.visibility=st.i===0?'hidden':'visible';
+ $('back').style.visibility=st.i===0?'hidden':'visible';
  cancelAnimationFrame(tRaf);tStart=performance.now();tick();
 }
+function milestone(n){
+ cancelAnimationFrame(tRaf);$('tb').style.width='0';
+ $('qBody').hidden=true;$('mBody').hidden=false;$('pb').style.width=(st.i/Q.length*100)+'%';
+ $('sil').innerHTML=hero(T[0],{sil:true,fig:st.fig});
+ $('mK').textContent='Livello '+n+' di 3 completato';
+ $('mT').innerHTML=n===1?'Il costume sta prendendo <em>forma</em>':'Manca solo la <em>maschera</em>';
+ $('mP').textContent=n===1?'Hai risposto a un terzo delle coppie. Fai un respiro: niente risultati parziali per ora, così le prossime risposte restano libere.':'Ultimo livello: '+(Q.length-st.i)+' coppie, poi il tuo supereroe si rivela. Continua a rispondere d\'istinto, anche se qualche frase ti sembra già vista.';
+ $('mGo').focus();
+}
 function pick(v){
- st.ans[st.i]=v;ask();save();
- setTimeout(function(){if(st.i<Q.length-1){st.i++;save();ask()}else{save();results()}},220);
+ if(!$('mBody').hidden)return;
+ st.ans[st.i]=v;st.tm[st.i]=Math.round(performance.now()-tStart);ask();save();
+ setTimeout(function(){
+  if(st.i<Q.length-1){st.i++;save();
+   if((st.i===M1||st.i===M2)&&!st.ms[st.i]){st.ms[st.i]=1;save();milestone(st.i===M1?1:2)}else ask();
+  }else{save();results()}
+ },220);
 }
 function scores(){
  var sc=T.map(function(){return 0});
- Q.forEach(function(q,i){var v=st.ans[i];if(v==null)return;sc[q[0]]+=[2,1,.5,0,0][v];sc[q[1]]+=[0,0,.5,1,2][v]});
+ Q.forEach(function(q,i){var v=st.ans[i];if(v==null||q[3]!=null)return;sc[q[0]]+=[2,1,.5,0,0][v];sc[q[1]]+=[0,0,.5,1,2][v]});
  return sc;
 }
 function rank(){var sc=scores();return T.map(function(t,i){return{t:t,i:i,v:sc[i]}}).sort(function(a,b){return b.v-a.v||a.i-b.i})}
-function drawHero(){var r=rank(),t=r[0].t;$('heroCard').innerHTML=hero(t,st.skin,st.name,false);
- [].forEach.call(document.querySelectorAll('.skins button'),function(b){b.classList.toggle('sel',+b.dataset.s===st.skin)})}
+function quality(){
+ var cons=[],neu=0,n=0,tm=[];
+ Q.forEach(function(q,i){var v=st.ans[i];if(v==null)return;
+  if(q[3]!=null){var w=st.ans[q[3]];if(w!=null)cons.push(1-Math.abs(v-(4-w))/4)}else{n++;if(v===2)neu++}
+  if(st.tm[i])tm.push(st.tm[i])});
+ tm.sort(function(a,b){return a-b});
+ return{c:cons.length?cons.reduce(function(a,b){return a+b},0)/cons.length:1,neu:n?neu/n:0,med:tm.length?tm[Math.floor(tm.length/2)]:0};
+}
+function drawHero(){var r=rank();$('heroCard').innerHTML=hero(r[0].t,{skin:st.skin,fig:st.fig,name:st.name});
+ [].forEach.call($('skins').children,function(b){b.classList.toggle('sel',+b.dataset.s===st.skin)});seg('figR',st.fig)}
 function results(){
  cancelAnimationFrame(tRaf);
- var r=rank(),t=r[0].t;
- $('rKick').textContent='Il tuo talento principale · '+DOM[t.d][0];$('rKick').style.color=DOM[t.d][1];
- $('rTitle').innerHTML=esc(t.n)+', alias <em style="color:'+DOM[t.d][1]+'">'+esc(t.h)+'</em>';
- $('rPower').textContent=t.pw;$('rKry').textContent=t.kr;$('rTips').textContent=t.tp.join(' ');
- $('top5').innerHTML=r.slice(0,5).map(function(x,k){return '<li><span class="n" style="background:'+DOM[x.t.d][1]+'">'+(k+1)+'</span><div><b>'+esc(x.t.n)+'</b> <span class="mut">· '+esc(x.t.h)+'</span><small>'+esc(x.t.tag)+'</small></div></li>'}).join('');
- var dsum=[0,0,0,0];r.forEach(function(x){dsum[x.t.d]+=x.v});var dt=dsum.reduce(function(a,b){return a+b},0)||1;
- $('doms').innerHTML=DOM.map(function(d,i){return '<div style="background:'+d[1]+'"><b>'+Math.round(dsum[i]/dt*100)+'%</b><span>'+d[0]+'</span></div>'}).join('');
+ var r=rank(),t=r[0].t,top=r[0].i,dc=DOM[t.d][1];
+ $('rKick').textContent='Il tuo talento principale · '+DOM[t.d][0];$('rKick').style.color=dc;
+ $('rTitle').innerHTML=esc(t.n)+', alias <em style="color:'+dc+'">'+esc(t.h)+'</em>';
+ $('rPower').textContent=t.pw+' La tua spalla è '+r[1].t.h+' ('+r[1].t.n.toLowerCase()+').';
+ $('rKry').textContent=t.kr;$('rTips').textContent=t.tp.join(' ');
+ var ev=[];Q.forEach(function(q,i){var v=st.ans[i];if(q[3]!=null||v==null)return;
+  if(q[0]===top&&v<2)ev.push([2-v,T[top].s[q[2]]]);if(q[1]===top&&v>2)ev.push([v-2,T[top].s[q[2]]])});
+ ev.sort(function(a,b){return b[0]-a[0]});
+ $('evid').innerHTML=ev.slice(0,3).map(function(e){return '<li>'+esc(e[1])+'</li>'}).join('')||'<li>Nessuna scelta netta: il tuo profilo è molto equilibrato.</li>';
+ $('top5').innerHTML=r.slice(0,5).map(function(x,k){var tie=(r[k-1]&&r[k-1].v===x.v)||(r[k+1]&&r[k+1].v===x.v);
+  return '<li><span class="n" style="background:'+DOM[x.t.d][1]+'">'+(k+1)+'</span><div><b>'+esc(x.t.n)+'</b> <span class="mut">· '+esc(x.t.h)+'</span>'+(tie?'<span class="tie">a pari merito</span>':'')+'<small>'+esc(x.t.tag)+'</small></div></li>'}).join('');
+ var ds=[0,0,0,0];r.forEach(function(x){ds[x.t.d]+=x.v});var dt=ds.reduce(function(a,b){return a+b},0)||1,dm=ds.indexOf(Math.max.apply(null,ds));
+ $('doms').innerHTML=DOM.map(function(d,i){return '<div style="background:'+d[1]+'"><b>'+Math.round(ds[i]/dt*100)+'%</b><span>'+d[0]+'</span></div>'}).join('');
+ $('domTxt').innerHTML='Area più forte: <b>'+DOM[dm][0]+'</b>. '+DOM[dm][2];
  $('bars').innerHTML=r.map(function(x){return '<div class="bar"><span>'+esc(x.t.n)+'</span><div class="t"><i style="width:'+(x.v/22*100).toFixed(1)+'%;background:'+DOM[x.t.d][1]+'"></i></div><span class="v">'+(Math.round(x.v*10)/10).toLocaleString('it-IT')+'</span></div>'}).join('');
+ $('chal').textContent=t.ch;
+ var lo=r.slice(-2);$('low').textContent=lo[0].t.n+' e '+lo[1].t.n.toLowerCase()+'. Non sono difetti: sono le aree in cui ti conviene appoggiarti a chi le ha tra i primi cinque, invece di sforzarti di eccellere per forza.';
+ $('refl').innerHTML=REFL.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+ var q=quality(),cl=q.c>=.75?'alta':q.c>=.5?'media':'bassa',w=[];
+ $('qual').innerHTML='<div><b>'+cl.charAt(0).toUpperCase()+cl.slice(1)+'</b><span>coerenza sulle 4 coppie ripetute ('+Math.round(q.c*100)+'%)</span></div>'+
+  '<div><b>'+Math.round(q.neu*100)+'%</b><span>risposte neutre</span></div>'+
+  '<div><b>'+(q.med/1000).toLocaleString('it-IT',{maximumFractionDigits:1})+' s</b><span>tempo tipico per coppia</span></div>';
+ if(q.c<.5)w.push('Sulle coppie ripetute hai risposto in modo diverso: forse eri di fretta o le frasi ti sembravano equivalenti.');
+ if(q.neu>.35)w.push('Molte risposte neutre appiattiscono il profilo: rifacendo il test, prova a sbilanciarti di più.');
+ if(q.med&&q.med<1500)w.push('Hai risposto molto in fretta: d\'istinto va bene, ma assicurati di leggere entrambe le frasi.');
+ $('qwarn').textContent=w.length?w.join(' '):'Risposte coerenti e ben differenziate: il profilo è affidabile, nei limiti di un test ludico.';
  drawHero();$('msg').textContent='';
  show('vRes');
 }
 
-$('skins').insertAdjacentHTML('beforeend',SKIN.map(function(s,i){return '<button type="button" data-s="'+i+'" style="background:'+s[0]+'" aria-label="Carnagione '+(i+1)+'"></button>'}).join(''));
+$('skins').innerHTML=SKIN.map(function(s,i){return '<button type="button" data-s="'+i+'" style="background:'+s[0]+'" aria-label="Carnagione '+(i+1)+'"></button>'}).join('');
 $('skins').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.skin=+b.dataset.s;save();drawHero()});
-$('start').addEventListener('click',function(){st={ans:[],name:$('name').value.trim(),skin:st.skin||1,i:0};save();show('vQuiz');ask()});
-$('resume').addEventListener('click',function(){st.name=$('name').value.trim();var n=st.ans.findIndex(function(a){return a==null});st.i=n<0?st.ans.length:n;if(st.i>=Q.length)st.i=Q.length-1;save();show('vQuiz');ask()});
+$('figR').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.fig=b.dataset.f;save();drawHero()});
+$('figI').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.fig=b.dataset.f;save();seg('figI',st.fig)});
+$('start').addEventListener('click',function(){st={ans:[],tm:[],ms:{},name:$('name').value.trim(),skin:st.skin==null?1:st.skin,fig:st.fig||'m',i:0};save();show('vQuiz');ask()});
+$('resume').addEventListener('click',function(){st.name=$('name').value.trim();var n=-1;for(var k=0;k<Q.length;k++){if(st.ans[k]==null){n=k;break}}st.i=n<0?Q.length-1:n;save();show('vQuiz');ask()});
 $('scale').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(+b.dataset.v)});
+$('mGo').addEventListener('click',ask);
 $('back').addEventListener('click',function(){if(st.i>0){st.i--;save();ask()}});
-document.addEventListener('keydown',function(e){if($('vQuiz').hidden)return;var k=+e.key;if(k>=1&&k<=5){pick(k-1)}else if(e.key==='Backspace'||e.key==='ArrowLeft'){if(st.i>0){st.i--;save();ask()}}});
-$('again').addEventListener('click',function(){st={ans:[],name:st.name,skin:st.skin,i:0};save();intro()});
+document.addEventListener('keydown',function(e){if($('vQuiz').hidden)return;if(!$('mBody').hidden){if(e.key==='Enter'){e.preventDefault();ask()}return}
+ var k=+e.key;if(k>=1&&k<=5){pick(k-1)}else if(e.key==='ArrowLeft'){if(st.i>0){st.i--;save();ask()}}});
+$('again').addEventListener('click',function(){st={ans:[],tm:[],ms:{},name:st.name,skin:st.skin,fig:st.fig,i:0};save();intro()});
 $('copy').addEventListener('click',function(){var r=rank(),txt='I miei 5 talenti: '+r.slice(0,5).map(function(x,k){return (k+1)+'. '+x.t.n}).join(', ')+'. Il mio supereroe: '+r[0].t.h+'. '+location.href;
  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){$('msg').textContent='Risultati copiati negli appunti.'},function(){$('msg').textContent=txt})});
 $('dl').addEventListener('click',function(){
  var svg=$('heroCard').querySelector('svg'),xml=new XMLSerializer().serializeToString(svg),img=new Image();
- img.onload=function(){var cv=document.createElement('canvas');cv.width=800;cv.height=1120;var cx=cv.getContext('2d');cx.drawImage(img,0,0,800,1120);
+ img.onload=function(){var cv=document.createElement('canvas');cv.width=800;cv.height=1150;cv.getContext('2d').drawImage(img,0,0,800,1150);
   cv.toBlob(function(b){if(!b){$('msg').textContent='Non riesco a creare l\'immagine su questo browser: fai uno screenshot.';return}
    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='supereroe-'+rank()[0].t.h.toLowerCase()+'.png';document.body.appendChild(a);a.click();a.remove();
    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);$('msg').textContent='Immagine scaricata.'},'image/png')};
