@@ -366,7 +366,7 @@ For fun                                ← pubblica
 Games                                  ← pubblica
 ├── TaxLingo                          (taxlingo.html)
 ├── Tax Fighter                       (tax-fighter.html)
-└── Ciccios Game                      (ciccios-game.html — 1 contro 1 online: WebRTC via PeerJS da CDN)
+└── Ciccios Game                      (ciccios/ — PWA, 1 contro 1 online: WebRTC via PeerJS da CDN)
 
 Area riservata · gate password
 ├── listShared (pwd: jointhetaxrevolution)  — vuoto al momento
