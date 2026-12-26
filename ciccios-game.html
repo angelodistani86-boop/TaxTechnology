@@ -48,6 +48,8 @@ input{width:100%;max-width:300px;font-size:17px;padding:11px 14px;border:1px sol
 .btn:hover{border-color:var(--ink)}
 .btn.main{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;font-size:17px;padding:14px 26px}
 .btn.main:hover{background:#8f4932}
+.btn.alt{background:var(--paper);color:var(--accent-deep)}
+.btn.alt:hover{background:var(--accent-soft)}
 .btn:disabled{opacity:.55;cursor:default}
 .joinrow{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--ink-soft)}
 .joinrow input{width:130px;text-transform:uppercase;font-family:var(--mono);letter-spacing:.12em}
@@ -111,7 +113,7 @@ dd{color:var(--ink-soft)}
   <div id="start">
     <div class="actions">
       <button class="btn main" id="create">Sfida a distanza</button>
-      <button class="btn" id="cpu">Allenati col computer</button>
+      <button class="btn main alt" id="cpu">Gioca contro il computer</button>
       <button class="btn" id="local">In due sulla stessa tastiera</button>
     </div>
     <form class="joinrow" id="joinForm">
