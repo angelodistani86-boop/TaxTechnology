@@ -31,6 +31,7 @@
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
+html{touch-action:manipulation}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
@@ -687,7 +688,7 @@ const Draw=(()=>{
   let vw=0,vh=0,k=1,dpr=1,oy=0,cam=L/2,padL=0,padR=0,shake=0,parts=[],banner=null,trail=[];
 
   function fit(){
-    const w=innerWidth,h=innerHeight,port=h>w,touch=$('pads').offsetWidth>0;
+    const w=$('game').offsetWidth||innerWidth,h=$('game').offsetHeight||innerHeight,port=h>w,touch=$('pads').offsetWidth>0;
     vw=w;vh=port?Math.min(h*.56,w*1.05):h;dpr=Math.min(devicePixelRatio||1,2);
     cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr);cv.style.width=vw+'px';cv.style.height=vh+'px';
     cv.style.top=port?Math.max(52,(h*.6-vh)/2)+'px':'0';
@@ -1128,13 +1129,15 @@ const Input=(()=>{
   function clear(){down.clear();touch.clear();home()}
   $('zone').addEventListener('pointerdown',e=>{
     if(sid!==null)return;e.preventDefault();Sound.wake();
-    sid=e.pointerId;ox=e.clientX;oy=e.clientY;sx=sy=0;
+    sid=e.pointerId;[ox,oy]=at(e);sx=sy=0;
     const k=$('stick'),h=k.offsetWidth/2;
-    ox=Math.max(h+4,ox);oy=Math.min(innerHeight-h-4,oy);
+    ox=Math.max(h+4,ox);oy=Math.min($('game').offsetHeight-h-4,oy);
     k.style.cssText=`left:${ox-h}px;top:${oy-h}px;bottom:auto`;move(e);
   });
+  /* dal vetro dello schermo alle misure del gioco, anche se la pagina è ingrandita */
+  const at=e=>{const g=$('game'),r=g.getBoundingClientRect(),z=r.width/g.offsetWidth||1;return[(e.clientX-r.left)/z,(e.clientY-r.top)/z]};
   function move(e){
-    let x=(e.clientX-ox)/R,y=(e.clientY-oy)/R;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d}
+    const[px,py]=at(e);let x=(px-ox)/R,y=(py-oy)/R;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d}
     sx=x;sy=y;paint();
   }
   /* Il pollice fra due tasti li preme entrambi; scivolando si passa dall'uno all'altro */
@@ -1473,6 +1476,21 @@ const App=(()=>{
 /* ---------- Installazione come app ---------- */
 (()=>{
   let deferred=null;
+  /* Zoom di Safari: niente doppio tocco in partita. Se la pagina è già ingrandita si prova a riportarla a misura,
+     e intanto la schermata di gioco si riadatta alla parte visibile, così non resta mai tagliata */
+  const box=$('game'),vv=window.visualViewport,vp=document.querySelector('meta[name=viewport]'),vp0=vp.content;
+  const settle=()=>{
+    const z=vv&&!box.hidden?vv.scale:1;
+    box.style.transformOrigin='0 0';box.style.transform=z>1.02?`translate(${vv.offsetLeft}px,${vv.offsetTop}px) scale(${1/z})`:'';
+  };
+  if(vv){vv.addEventListener('resize',settle);vv.addEventListener('scroll',settle)}
+  new MutationObserver(()=>{
+    if(!box.hidden&&vv&&vv.scale>1.02){vp.content=vp0+',minimum-scale=1,maximum-scale=1';setTimeout(()=>{vp.content=vp0},350)}
+    settle();
+  }).observe(box,{attributes:true,attributeFilter:['hidden']});
+  for(const n of['touchstart','touchend','dblclick','gesturestart'])box.addEventListener(n,e=>{
+    if(e.cancelable&&!e.target.closest('button:not(.pad),a,input'))e.preventDefault();
+  },{passive:false});
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.body.classList.add('standalone');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
   addEventListener('appinstalled',()=>{$('install').hidden=true});

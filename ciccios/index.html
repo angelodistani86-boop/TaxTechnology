@@ -31,6 +31,7 @@
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
+html{touch-action:manipulation}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
@@ -469,7 +470,7 @@ const Draw=(()=>{
   const crowd=Array.from({length:150},(_,i)=>({x:(i%50)*20.4+(Math.floor(i/50)%2)*10,y:218+Math.floor(i/50)*24,
     c:['#d9b8a6','#b9c4cf','#d8cda5','#b7c9b8','#cfc4b4'][(i*7+Math.floor(i/3))%5],f:(i*37)%60}));
   function fit(){
-    const vw=innerWidth,vh=innerHeight,port=vh>vw,pad=$('bL').offsetHeight;
+    const vw=$('game').offsetWidth||innerWidth,vh=$('game').offsetHeight||innerHeight,port=vh>vw,pad=$('bL').offsetHeight;
     /* in orizzontale i tasti stanno sotto la linea di fondo, mai sopra le porte */
     const k=pad&&!port?Math.min(vw/W,(vh-pad-14)/(G+8)):Math.min(vw/W,vh/H),w=W*k,h=H*k,d=Math.min(devicePixelRatio||1,2);
     cv.style.width=w+'px';cv.style.height=h+'px';cv.style.left=(vw-w)/2+'px';
@@ -953,6 +954,21 @@ const App=(()=>{
 /* ---------- Installazione come app ---------- */
 (()=>{
   let deferred=null;
+  /* Zoom di Safari: niente doppio tocco in partita. Se la pagina è già ingrandita si prova a riportarla a misura,
+     e intanto la schermata di gioco si riadatta alla parte visibile, così non resta mai tagliata */
+  const box=$('game'),vv=window.visualViewport,vp=document.querySelector('meta[name=viewport]'),vp0=vp.content;
+  const settle=()=>{
+    const z=vv&&!box.hidden?vv.scale:1;
+    box.style.transformOrigin='0 0';box.style.transform=z>1.02?`translate(${vv.offsetLeft}px,${vv.offsetTop}px) scale(${1/z})`:'';
+  };
+  if(vv){vv.addEventListener('resize',settle);vv.addEventListener('scroll',settle)}
+  new MutationObserver(()=>{
+    if(!box.hidden&&vv&&vv.scale>1.02){vp.content=vp0+',minimum-scale=1,maximum-scale=1';setTimeout(()=>{vp.content=vp0},350)}
+    settle();
+  }).observe(box,{attributes:true,attributeFilter:['hidden']});
+  for(const n of['touchstart','touchend','dblclick','gesturestart'])box.addEventListener(n,e=>{
+    if(e.cancelable&&!e.target.closest('button:not(.pad),a,input'))e.preventDefault();
+  },{passive:false});
   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.body.classList.add('standalone');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
   addEventListener('appinstalled',()=>{$('install').hidden=true});
