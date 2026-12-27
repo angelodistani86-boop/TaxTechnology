@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>La gabbia in casa Di Stani — calcio 2 contro 2</title>
-<meta name="description" content="La gabbia in casa Di Stani: calcio due contro due in salotto, da soli o a distanza. Spallate, pareti elettriche, tiri di fuoco e pacchi di casa.">
+<meta name="description" content="La gabbia in casa Di Stani: calcio due contro due in piazza a Paolo VI, da soli o a distanza. Spallate, pareti elettriche, tiri di fuoco e pacchi di casa.">
 <meta property="og:title" content="La gabbia in casa Di Stani">
-<meta property="og:description" content="Due contro due in salotto. La palla non esce mai, la dignità ogni tanto.">
+<meta property="og:description" content="Due contro due in piazza a Paolo VI. La palla non esce mai, la dignità ogni tanto.">
 <meta name="theme-color" content="#faf9f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -88,7 +88,7 @@ dialog li{margin:7px 0}
 #zone{position:absolute;left:0;bottom:0;width:46%;height:78%;touch-action:none}
 #stick{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;border:2px solid rgba(31,30,28,.32);background:rgba(255,255,255,.34);pointer-events:none}
 #knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(255,255,255,.88);border:2px solid var(--accent-deep)}
-.pad{position:absolute;pointer-events:none;border:2px solid rgba(31,30,28,.32);background:rgba(255,255,255,.76);border-radius:50%;width:var(--s);height:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;font-size:12px;line-height:1.1;padding:0}
+.pad{position:absolute;pointer-events:none;border:2px solid rgba(31,30,28,.32);background:rgba(255,255,255,.76);border-radius:50%;width:var(--s);height:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;font-size:11.5px;letter-spacing:-.02em;line-height:1.1;padding:0}
 .pad svg{width:36%;height:36%;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #bX svg{stroke:#35618f}#bO svg{stroke:#b03a2a}#bS svg{stroke:#99467a}
 #keys{position:absolute;right:0;bottom:0;width:54%;height:78%;touch-action:none}
@@ -128,7 +128,7 @@ dialog li{margin:7px 0}
     <button class="btn small" id="install">Installa l'app</button>
   </div>
   <h1>La gabbia <em>in casa Di Stani</em></h1>
-  <p class="lead">Calcio due contro due in salotto. Il tappeto è il campo, le pareti sono in gioco, la palla non esce mai e nessuno fischia falli.</p>
+  <p class="lead">Calcio due contro due in piazza a Paolo VI. Le pareti di vetro sono in gioco, la palla non esce mai e nessuno fischia falli.</p>
 
   <label for="name">Come ti chiami</label>
   <input id="name" maxlength="12" autocomplete="nickname" placeholder="Se vuoi, un soprannome">
@@ -819,7 +819,7 @@ const Draw=(()=>{
     g.save();g.translate(cx*2.4,-78);g.scale(1.06,1.06);head(g,ch,d,o);g.restore();
   }
 
-  const fans=Array.from({length:7},(_,i)=>({x:445+i*52,ch:[0,2,4,3,5,1,2][i],f:i*17}));
+  const fans=Array.from({length:7},(_,i)=>({x:444+i*52,ch:[0,2,4,3,5,1,2][i],f:i*17}));
   /* Il pubblico si disegna una volta sola e poi si riusa */
   const faces={};
   function fan(ch,shout){
@@ -827,36 +827,78 @@ const Draw=(()=>{
     if(!faces[id]){const f=faces[id]=document.createElement('canvas');f.width=f.height=70*z;const g=f.getContext('2d');g.scale(z,z);g.translate(35,38);head(g,ch,1.35,{shout})}
     return faces[id];
   }
+  /* Piazza a Paolo VI: case a schiera bianche e verdi, palo, aiuola, auto. Si disegna una volta e si riusa */
+  const X0=-500,TW=1540;let town=null,townId='',grit=null;
+  const at=x=>(x-X0)*.7;
+  function build(base){
+    const z=k*dpr,cv=document.createElement('canvas');cv.width=Math.ceil(TW*z);cv.height=Math.ceil(base*z);
+    const g=cv.getContext('2d'),gy=base-34;g.scale(z,z);
+    const box=(x,y,a,b,f)=>{g.fillStyle=f;g.fillRect(x,y,a,b)},ink=(x,y,a,b,f,l)=>{box(x,y,a,b,f);g.strokeStyle=INK;g.lineWidth=l||1.4;g.strokeRect(x,y,a,b)};
+    const sky=g.createLinearGradient(0,0,0,gy);sky.addColorStop(0,'#c3d3df');sky.addColorStop(1,'#eef1f0');g.fillStyle=sky;g.fillRect(0,0,TW,base);
+    g.fillStyle='rgba(255,255,255,.6)';for(let n=0;n<15;n++){g.beginPath();g.ellipse(n*113-20,base-150-(n*47%70),74+n*19%40,13+n*7%9,0,0,7);g.fill()}
+    /* palazzi lontani */
+    for(let n=0;n<9;n++)box(n*190-30,gy-76-(n*29%22),92,99,'#dcd9d0');
+    const W=92,H=78;
+    for(let n=0;n<17;n++){
+      const x=n*W-8,up=n%8>2?7:0,top=gy-H-up,G=n%8===6?'#1f9b7c':n%3===1?'#6d8a62':'#5f7d58',D2=n%8===6?'#167a61':'#4b6546';
+      ink(x,top,W,H+up,'#f4f2ec');
+      box(x+6,top+13,W-9,19,'#dfe2e1');box(x+6,top+44,W-9,H+up-44,'#e4e3dd');
+      ink(x+4,top+2,W-5,11,G);ink(x+4,top+31,W-5,13,G);box(x+4,top+40,W-5,3,D2);
+      ink(x+22,top+15,11,16,'#8b979c',1);ink(x+58,top+16,15,11,'#aab8be',1);box(x+65,top+16,1,11,INK);
+      if(n%2)ink(x+40,top+17,11,7,'#f7f6f2',1);
+      ink(x+12,top+50,14,12,'#7c8a90',1);ink(x+70,top+48,12,22,n%4===2?'#9a5b3a':'#6f7d74',1);
+      /* scala esterna */
+      g.beginPath();g.moveTo(x+30,gy);g.lineTo(x+62,top+46);g.lineTo(x+70,top+46);g.lineTo(x+70,top+56);g.lineTo(x+48,gy);g.closePath();g.fillStyle='#fbfaf6';g.fill();g.strokeStyle=INK;g.lineWidth=1.4;g.stroke();
+      /* cancelli */
+      ink(x+4,gy-15,26,15,n%3===0?'#3f6b4a':'#b9c0bf',1);g.strokeStyle='rgba(31,30,28,.45)';g.lineWidth=1;g.beginPath();for(let q=8;q<28;q+=4){g.moveTo(x+q,gy-15);g.lineTo(x+q,gy)}g.stroke();
+      ink(x+72,gy-14,18,14,'#efede6',1);ink(x-2,top-3,6,H+up+3,'#fbfaf6');
+      if(n%4===1){g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.moveTo(x+50,top);g.lineTo(x+50,top-13);g.moveTo(x+44,top-12);g.lineTo(x+57,top-12);g.stroke()}
+      if(n%5===3){g.fillStyle='#5c7a4c';g.strokeStyle=INK;g.lineWidth=1.4;g.beginPath();g.arc(x+84,gy-24,13,0,7);g.fill();g.stroke();ink(x+82,gy-12,4,12,'#6b4a32',1)}
+    }
+    box(0,gy,TW,base-gy,'#8f8c86');box(0,gy,TW,3,'#c9c5bb');
+    const car=(x,f)=>{
+      const y=gy+7;g.lineJoin='round';g.fillStyle=f;g.strokeStyle=INK;g.lineWidth=1.7;
+      g.beginPath();g.moveTo(x,y-4);g.lineTo(x+1,y-12);g.lineTo(x+11,y-14);g.lineTo(x+19,y-23);g.lineTo(x+39,y-23);g.lineTo(x+49,y-13);g.lineTo(x+58,y-11);g.lineTo(x+59,y-4);g.closePath();g.fill();g.stroke();
+      g.fillStyle='#46525a';g.beginPath();g.moveTo(x+15,y-14);g.lineTo(x+21,y-21);g.lineTo(x+28,y-21);g.lineTo(x+28,y-14);g.closePath();g.fill();g.beginPath();g.moveTo(x+31,y-14);g.lineTo(x+31,y-21);g.lineTo(x+38,y-21);g.lineTo(x+45,y-14);g.closePath();g.fill();
+      for(const q of[13,46]){g.beginPath();g.arc(x+q,y-3,5.2,0,7);g.fillStyle='#2a2725';g.fill();g.beginPath();g.arc(x+q,y-3,2.2,0,7);g.fillStyle='#c9c5bb';g.fill()}
+    };
+    [[70,'#a33a34'],[236,'#f4f2ec'],[318,'#b7bbbc'],[470,'#33455a'],[930,'#b7bbbc'],[1010,'#2f3336'],[1180,'#33455a'],[1262,'#e6e4dc'],[1420,'#a33a34']].forEach(q=>car(...q));
+    /* palo della luce e aiuola */
+    const px=at(215);
+    g.fillStyle='#6d7f8c';g.strokeStyle=INK;g.lineWidth=2;g.beginPath();g.moveTo(px-6,base-14);g.lineTo(px-3.4,-6);g.lineTo(px+3.4,-6);g.lineTo(px+6,base-14);g.closePath();g.fill();g.stroke();box(px+1,0,2,base-16,'#8d9da8');
+    g.fillStyle='#a8583f';g.beginPath();g.ellipse(px+14,base-12,82,9,0,0,7);g.fill();g.stroke();
+    g.fillStyle='#4f7a45';g.beginPath();g.moveTo(px-62,base-14);for(let n=0;n<=12;n++)g.quadraticCurveTo(px-62+n*12.5-6,base-31-(n*5%9),px-62+n*12.5,base-23);g.lineTo(px+92,base-14);g.closePath();g.fill();g.stroke();
+    /* cartello della piazza */
+    const sx=at(985);ink(sx-2,base-70,4,60,'#9aa3a8');ink(sx-58,base-84,116,25,'#fbfaf6',2);g.strokeStyle='#2f5fa8';g.lineWidth=1.6;g.strokeRect(sx-55,base-81,110,19);
+    g.fillStyle='#24487f';g.textAlign='center';g.font='700 8px Inter, sans-serif';g.fillText('PIAZZA DELLA',sx,base-73);g.fillText('LIBERAZIONE',sx,base-64.5);
+    return cv;
+  }
+  function asphalt(){
+    const t=document.createElement('canvas');t.width=t.height=160;const g=t.getContext('2d');g.fillStyle='#8f8c86';g.fillRect(0,0,160,160);
+    for(let n=0;n<900;n++){g.fillStyle=['#7f7c76','#a19e97','#77746f','#b0aca3'][n%4];g.fillRect(n*73.7%160,n*41.3%160,1.6,1.3)}
+    return c.createPattern(t,'repeat');
+  }
   function room(s){
-    const w=vw/k,h=vh/k,base=Y(0,0),px=x=>w/2+(x-cam)*.7;
-    c.fillStyle='#f1e6d2';c.fillRect(0,0,w,base);
-    c.fillStyle='#ebddc4';for(let x=px(-400)%56-56;x<w;x+=56)c.fillRect(x,0,20,base);
-    const frame=(x,y,a,b,f)=>{c.fillStyle='#8a5a3c';c.fillRect(px(x)-a/2-5,y-5,a+10,b+10);c.fillStyle=f;c.fillRect(px(x)-a/2,y,a,b)};
-    const fy=Math.max(8,base-228);
-    frame(150,fy,92,62,'#cfdce6');c.fillStyle='#8a5a3c';c.fillRect(px(150)-2,fy,4,62);
-    frame(960,fy+4,54,58,'#e8d9b8');circ(px(960),fy+28,11,'#c98d62');c.fillStyle='#5a8f6b';c.fillRect(px(960)-17,fy+42,34,20);
-    frame(1070,fy+14,40,40,'#d8c3cf');circ(px(1070),fy+34,10,'#cc785c');
-    /* divano con il pubblico */
-    c.fillStyle='#7d5a6b';c.strokeStyle=INK;c.lineWidth=2.5;
-    c.beginPath();c.roundRect(px(410),base-86,px(790)-px(410),66,16);c.fill();c.stroke();
+    const w=vw/k,h=vh/k,base=Y(0,0),px=x=>w/2+(x-cam)*.7,id=k*dpr+'|'+base;
+    if(id!==townId){town=build(base);townId=id}
+    grit=grit||asphalt();
+    c.fillStyle='#d9e1e6';c.fillRect(0,0,w,base);
+    c.drawImage(town,px(X0),0,TW,base);
+    /* asfalto della piazza, con le vecchie righe consumate */
+    const off=cam*.9%160;c.save();c.translate(-off,0);c.fillStyle=grit;c.fillRect(off-1,base-1,w+2,h-base+2);c.restore();
+    c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=3;c.setLineDash([46,17,90,24]);line([-300,D+62],[L+300,D+40]);c.stroke();c.setLineDash([]);
+    /* muretto con la scritta e il pubblico */
+    const a=px(400),b=px(800);
     for(const q of fans){
       const j=!calm&&(s.phase==='goal'||s.phase==='end')?Math.abs(Math.sin((s.tick+q.f)*.17))*16:0;
-c.drawImage(fan(q.ch,j>0),px(q.x-20)-40,base-80-j-44,80,80);
+      c.drawImage(fan(q.ch,j>0),px(q.x)-40,base-80-j-34,80,80);
     }
-    c.fillStyle='#8f6a7c';c.beginPath();c.roundRect(px(410)-6,base-60,px(790)-px(410)+12,42,14);c.fill();c.stroke();
-    /* lampada e pianta */
-    c.lineWidth=5;c.strokeStyle='#6b4a32';c.beginPath();c.moveTo(px(300),base-10);c.lineTo(px(300),base-150);c.stroke();
-    c.fillStyle='#e9c66f';c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.moveTo(px(300)-15,base-190);c.lineTo(px(300)+15,base-190);c.lineTo(px(300)+29,base-148);c.lineTo(px(300)-29,base-148);c.closePath();c.fill();c.stroke();
-    c.fillStyle='#5a8f6b';for(const a of[-.9,-.45,0,.45,.9]){c.save();c.translate(px(870),base-50);c.rotate(a);c.beginPath();c.ellipse(0,-42,10,40,0,0,7);c.fill();c.stroke();c.restore()}
-    c.fillStyle='#a85a40';c.beginPath();c.moveTo(px(870)-22,base-54);c.lineTo(px(870)+22,base-54);c.lineTo(px(870)+15,base-8);c.lineTo(px(870)-15,base-8);c.closePath();c.fill();c.stroke();
-    /* parquet */
-    c.fillStyle='#d9b98f';c.fillRect(0,base-22,w,h);
-    c.strokeStyle='rgba(110,70,35,.22)';c.lineWidth=1.5;c.beginPath();for(let y=base-22;y<h;y+=26){c.moveTo(0,y);c.lineTo(w,y)}c.stroke();
+    c.fillStyle='#fbfaf6';c.strokeStyle=INK;c.lineWidth=2.5;c.fillRect(a,base-50,b-a,46);c.strokeRect(a,base-50,b-a,46);
+    c.fillStyle='#5f7d58';c.fillRect(a+1.5,base-48.5,b-a-3,5);
+    c.lineJoin='round';c.font='800 33px Inter, sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle=INK;c.strokeText('PAOLO VI',px(600),base-12);c.fillStyle='#1f9b7c';c.fillText('PAOLO VI',px(600),base-12);
   }
   function carpet(){
     const quad=(x1,y1,x2,y2,f)=>{line([x1,y1],[x2,y1],[x2,y2],[x1,y2]);c.closePath();c.fillStyle=f;c.fill()};
-    c.strokeStyle='#efe3c8';c.lineWidth=3;
-    for(let y=6;y<D;y+=15){line([-13,y],[0,y]);c.stroke();line([L,y],[L+13,y]);c.stroke()}
     quad(0,0,L,D,'#7fa884');
     for(let i=0;i<6;i++)quad(i*200,0,i*200+100,D,'#88b08c');
     c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=3;
@@ -874,18 +916,29 @@ c.drawImage(fan(q.ch,j>0),px(q.x-20)-40,base-80-j-44,80,80);
   }
   const pole=(x,y,z,w,col)=>{line([x,y,0],[x,y,z]);c.lineCap='round';c.strokeStyle=INK;c.lineWidth=w+3;c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke()};
   const rail=(a,b,w,col)=>{line(a,b);c.lineCap='round';c.strokeStyle=INK;c.lineWidth=w+3;c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+  /* Pareti di vetro fisse, come nel padel */
+  function pane(a,b,z0,z1,al){
+    const p=(u,z)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,z];
+    line(p(0,z0),p(1,z0),p(1,z1),p(0,z1));c.closePath();c.fillStyle=`rgba(190,226,232,${al})`;c.fill();
+    if(z1-z0>60){
+      c.fillStyle='rgba(255,255,255,.2)';
+      for(const[u,w]of[[.14,.12],[.31,.035]]){line(p(u,z0),p(u+w,z0),p(u+w+.24,z1),p(u+.24,z1));c.closePath();c.fill()}
+    }
+    line(p(0,z1),p(1,z1));c.lineCap='butt';c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=2.4;c.stroke();
+  }
+  const STEEL='#4a5560';
   function cage(){
-    mesh([0,0],[L,0],WALL,24,'rgba(31,30,28,.26)');
-    for(let i=0;i<=6;i++)pole(i*200,0,WALL,3,'#b9b4a6');
-    rail([0,0,WALL],[L,0,WALL],3,'#b9b4a6');
+    for(let i=0;i<5;i++)pane([i*240,0],[i*240+240,0],0,WALL,.2);
+    for(let i=0;i<=5;i++)pole(i*240,0,WALL,2.5,STEEL);
+    rail([0,0,3],[L,0,3],3,STEEL);
     for(const x of[0,L]){
-      mesh([x,0],[x,GY-GW],WALL,26,'rgba(31,30,28,.2)');mesh([x,GY+GW],[x,D],WALL,26,'rgba(31,30,28,.2)');
-      rail([x,0,WALL],[x,D,WALL],3,'#b9b4a6');
+      pane([x,0],[x,GY-GW],0,WALL,.24);pane([x,GY-GW],[x,GY+GW],GH,WALL,.24);pane([x,GY+GW],[x,D],0,WALL,.24);
+      for(const y of[GY-GW,GY+GW])pole(x,y,WALL,2,STEEL);
     }
   }
   function net(t,s){
     const x=t?L:0,o=x+(t?46:-46),a=GY-GW,b=GY+GW;
-    line([x,a],[o,a],[o,b],[x,b]);c.closePath();c.fillStyle='#a9c4a9';c.fill();
+    line([x,a],[o,a],[o,b],[x,b]);c.closePath();c.fillStyle='rgba(31,30,28,.22)';c.fill();
     line([o,a,0],[o,b,0],[o,b,GH],[o,a,GH]);c.closePath();c.fillStyle='rgba(255,255,255,.35)';c.fill();
     mesh([o,a],[o,b],GH,14,'rgba(255,255,255,.9)');mesh([x,a],[o,a],GH,14,'rgba(255,255,255,.9)');
     line([x,a,GH],[o,a,GH],[o,b,GH],[x,b,GH]);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.stroke();
@@ -988,8 +1041,10 @@ c.drawImage(fan(q.ch,j>0),px(q.x-20)-40,base-80-j-44,80,80);
     for(const x of[0,L])list.push([GY+GW,()=>pole(x,GY+GW,GH,5,'#fff')]);
     list.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());
     for(const q of parts)circ(X(q.x,q.y),Y(q.y,q.z),q.r,q.c);
-    for(let i=0;i<=6;i++)pole(i*200,D,16,4,'#b9b4a6');
-    rail([0,D,14],[L,D,14],3,'#b9b4a6');
+    /* il vetro davanti resta basso per non coprire il gioco */
+    for(let i=0;i<5;i++)pane([i*240,D],[i*240+240,D],0,30,.22);
+    for(let i=0;i<=5;i++)pole(i*240,D,30,3,STEEL);
+    rail([0,D,2],[L,D,2],3,STEEL);
     if(s.el&&s.el.w>2)electric(s.el,s.tick);
     if(s.slip)slipper(s.slip,s);
 
