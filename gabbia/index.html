@@ -184,12 +184,11 @@ dialog li{margin:7px 0}
     <dt>Telefono</dt><dd>Levetta a sinistra, croce, quadrato e cerchio a destra. Meglio in orizzontale.</dd>
     <dt>Tastiera</dt><dd>Frecce con Z, X, C oppure WASD con J, K, L: quadrato, croce, cerchio.</dd>
     <dt>Joypad</dt><dd>Se ne colleghi uno, funziona con gli stessi tasti.</dd>
-    <dt>Croce</dt><dd>Con la palla passa. Senza palla cambia uomo.</dd>
+    <dt>Croce</dt><dd>Con la palla passa sempre al compagno. Senza palla cambia uomo.</dd>
     <dt>Quadrato</dt><dd>Con la palla lancia alto. Senza palla va in scivolata.</dd>
-    <dt>Cerchio</dt><dd>Con la palla tira: più tieni, più è forte. Senza palla va di spallata e la ruba; se la palla è in aria, tira al volo.</dd>
+    <dt>Cerchio</dt><dd>Con la palla tira sempre in porta: più tieni, più è forte, e la levetta sceglie l'angolo. Senza palla va di spallata e la ruba; se la palla è in aria, tira al volo.</dd>
     <dt>Finta</dt><dd>Croce e quadrato insieme, oppure croce mentre carichi il tiro. Chi è vicino abbocca.</dd>
-    <dt>Di prima</dt><dd>Premi passaggio, lancio o tiro mentre la palla arriva: parte al primo tocco.</dd>
-    <dt>Sponda</dt><dd>Passa puntando la levetta lontano dal compagno.</dd>
+    <dt>Di prima</dt><dd>Premi passaggio, lancio o tiro mentre arrivi sulla palla: parte al primo tocco.</dd>
     <dt>Comando</dt><dd>Segue sempre la palla: quando passi, guidi subito chi riceve. Lo scatto arriva da solo se corri dritto.</dd>
     <dt>Portiere</dt><dd>Para da solo. Quando ha la palla lo guidi tu: levetta per mirare, croce passa, quadrato lancia, cerchio rinvia lungo.</dd>
     <dt>Fuoco</dt><dd>La barra sale con passaggi, contrasti e sponde. Piena, il primo tiro caricato almeno a metà va a fuoco.</dd>
@@ -252,14 +251,14 @@ const Sim=(()=>{
   const dist=(a,b)=>hypot(a.x-b.x,a.y-b.y);
   const team=i=>i>>1,mate=i=>i^1,dirOf=t=>t?-1:1;
   const enc=(a,b)=>MV|b|((((Math.round(a*16/PI)%32)+32)%32)<<4);
-  const TIMERS=['stun','zz','dcd','nocap','big','turbo','wax','mag','call','rec','rcv','fcd','fin'];
+  const TIMERS=['stun','zz','dcd','nocap','big','turbo','wax','mag','call','rec','rcv','fcd','fin','grab','bt','safe'];
 
   /* pl: quattro {name,ch,h}, con h = 0 chi ospita, 1 ospite, -1 computer.
      o.hu: per ogni persona la squadra t e se la comanda tutta (all) o solo il proprio giocatore */
   function create(pl,o,seed){
     const s={tick:0,seed:seed>>>0,phase:'play',half:1,time:90*FPS,golden:0,score:[0,0],wins:[0,0],lv:o.lv,mode:o.mode,tn:o.tn,hn:o.hn,hu:o.hu,hp:[0,0],hc:[0,0],
       hold:180,wait:0,to:-1,fire:[20,20],winner:-1,
-      p:pl.map(q=>({name:q.name,ch:q.ch,h:q.h,x:0,y:0,vx:0,vy:0,d:0,prev:0,c:0,pc:0,dash:0,slide:0,stun:0,zz:0,dcd:0,nocap:0,big:0,turbo:0,wax:0,mag:0,call:0,rec:0,rcv:0,fcd:0,fin:0,buf:0,pw:0,lock:0,run:0,ai:0,ah:0})),
+      p:pl.map(q=>({name:q.name,ch:q.ch,h:q.h,x:0,y:0,vx:0,vy:0,d:0,prev:0,c:0,pc:0,dash:0,slide:0,stun:0,zz:0,dcd:0,nocap:0,big:0,turbo:0,wax:0,mag:0,call:0,rec:0,rcv:0,fcd:0,fin:0,buf:0,pw:0,lock:0,grab:0,bt:0,safe:0,run:0,ai:0,ah:0})),
       k:[0,1].map(t=>({x:t?L-30:30,y:GY,zz:0,hold:0,nocap:0,dive:0,a:t?PI:0})),
       b:{x:L/2,y:GY,z:0,vx:0,vy:0,vz:0,own:-1,last:-1,fx:'',ft:0,pr:0,rot:0,wall:0},
       box:null,nbox:9*FPS,el:null,nel:14*FPS,slip:null,ev:[],eid:0};
@@ -268,7 +267,7 @@ const Sim=(()=>{
   function kickoff(s,to){
     s.p.forEach((p,i)=>{
       const t=team(i),d=dirOf(t),first=!(i&1);
-      Object.assign(p,{x:L/2-d*(first?(to===t?46:190):330),y:first?GY+(to===t?0:-70):GY+110,vx:0,vy:0,d:t?PI:0,c:0,pc:0,dash:0,slide:0,stun:0,zz:0,nocap:0,rec:0,ah:0,ai:0,call:0,rcv:0,fin:0,buf:0,pw:0,lock:0,run:0});
+      Object.assign(p,{x:L/2-d*(first?(to===t?46:190):330),y:first?GY+(to===t?0:-70):GY+110,vx:0,vy:0,d:t?PI:0,c:0,pc:0,dash:0,slide:0,stun:0,zz:0,nocap:0,rec:0,ah:0,ai:0,call:0,rcv:0,fin:0,buf:0,pw:0,lock:0,grab:0,bt:0,safe:0,run:0});
     });
     s.hu.forEach((u,h)=>{if(u.all)activate(s,h,u.t*2)});
     s.k.forEach((k,t)=>Object.assign(k,{x:t?L-30:30,y:GY,zz:0,hold:0,nocap:0,dive:0,a:t?PI:0}));
@@ -290,19 +289,26 @@ const Sim=(()=>{
     const p=s.p[i];if(p.h===h)return;
     p.h=h;p.prev=s.hp[h];p.c=p.pc=p.pw=p.ai=p.ah=0;s.hc[h]=wait||30;
   }
+  /* La squadra avversaria guidata solo dal computer: è l'unica che cambia col livello */
+  const cpu=(s,t)=>t===1&&s.mode!=='versus';
+  /* Palla vagante a portata: i tasti valgono già come passaggio o tiro */
+  const reach=(s,i)=>s.b.own<0&&s.p[i].h>=0&&dist(s.p[i],s.b)<135;
+  /* Chi è appiccicato non può prendere la palla nell'istante in cui parte */
+  const free=(s,i)=>{if(s.p[i].h>=0)for(const j of[2-2*team(i),3-2*team(i)]){const o=s.p[j];if(dist(o,s.p[i])<75)o.nocap=max(o.nocap,13)}};
   function loose(s,vx,vy,vz){const b=s.b;b.own=-1;b.vx=vx;b.vy=vy;b.vz=vz;b.pr=0}
   function floor_(s,i,ticks,vx,vy){
     const p=s.p[i];p.stun=ticks*(WHO[p.ch].up||1)|0;p.vx=vx;p.vy=vy;p.rcv=p.buf=p.pw=p.fin=p.run=p.c=p.pc=p.dash=p.slide=p.ah=0;
     if(s.b.own===i){loose(s,vx*.6+(rnd(s)-.5)*5,vy*.6+(rnd(s)-.5)*5,3);p.nocap=30}
   }
   function shoot(s,i,inp,volley){
-    const p=s.p[i],b=s.b,t=team(i),gx=t?0:L,c=volley?.75:min(1,p.c/38),toGoal=atan2(GY-b.y,gx-b.x);
+    const p=s.p[i],b=s.b,t=team(i),gx=t?0:L,man=p.h>=0,c=volley?.75:man?.3+.7*min(1,p.c/28):min(1,p.c/38),toGoal=atan2(GY-b.y,gx-b.x);
     let a=(inp&MV)?(inp>>4)*PI/16:p.d,v=(9.5+7.5*c)*WHO[p.ch].shot,vz=.8+c*4.2;
-    if(cos(a-toGoal)>.1){
-      const ty=GY+clamp(sin(a)*1.3,-1,1)*GW*.8+(rnd(s)-.5)*(22+c*46);
+    /* chi gioca tira sempre in porta: la levetta sceglie solo l'angolo */
+    if(man||cos(a-toGoal)>.1){
+      const side=man&&!(inp&MV)?0:clamp(sin(a)*1.3,-1,1),ty=GY+side*GW*.74+(rnd(s)-.5)*(man?14+c*26:(cpu(s,t)?[95,52,40][s.lv]:22)+c*46);
       a=atan2(ty-b.y,gx-b.x);
     }
-    b.fx='';b.ft=0;
+    b.fx='';b.ft=0;free(s,i);
     if(volley){v*=1.12;vz=max(-1,2.4-b.z*.05);ev(s,'volley',b.x,b.y,'Al volo!')}
     if(s.fire[t]>=100&&c>=.4){s.fire[t]=0;b.fx='fire';b.ft=80;v=20;vz=1.6;ev(s,'fire',b.x,b.y,'Tiro di fuoco!')}
     else if(!volley)ev(s,'shot',b.x,b.y);
@@ -320,16 +326,20 @@ const Sim=(()=>{
   }
   function pass(s,i,inp,lob){
     const p=s.p[i],b=s.b,m=s.p[mate(i)],am=atan2(m.y-b.y,m.x-b.x),a=(inp>>4)*PI/16;
-    b.fx='';b.ft=0;
+    b.fx='';b.ft=0;free(s,i);
     const far=lob?min(30,p.pc)/30:0;
-    if((inp&MV)&&cos(a-am)<.3)loose(s,cos(a)*(lob?8+far*4:11),sin(a)*(lob?8+far*4:11),lob?6+far*2:.3);
-    else{sendTo(s,m,lob,lob?20:14);receive(s,mate(i))}
-    b.last=i;b.wall=0;p.nocap=16;p.pc=p.c=p.pw=p.buf=0;p.lock=1;ev(s,'pass',b.x,b.y);
+    if(p.h<0&&(inp&MV)&&cos(a-am)<.3)loose(s,cos(a)*(lob?8+far*4:11),sin(a)*(lob?8+far*4:11),lob?6+far*2:.3);
+    else{
+      /* se un avversario è sulla traiettoria la palla lo scavalca */
+      const D0=dist(m,b)||1,cut=p.h>=0&&!lob&&D0>110&&[2-2*team(i),3-2*team(i)].some(j=>{const o=s.p[j],u=((o.x-b.x)*(m.x-b.x)+(o.y-b.y)*(m.y-b.y))/D0;return!o.stun&&u>12&&u<D0-25&&abs((o.x-b.x)*(m.y-b.y)-(o.y-b.y)*(m.x-b.x))/D0<38});
+      sendTo(s,m,lob||cut,lob||cut?20:14);receive(s,mate(i));
+    }
+    b.last=i;b.wall=0;p.nocap=16;p.pc=p.c=p.pw=p.buf=0;p.lock=7;ev(s,'pass',b.x,b.y);
   }
   /* Finta: giravolta con scatto, chi è vicino abbocca */
   function feint(s,i,inp){
     const p=s.p[i],t=team(i);
-    p.fcd=60;p.fin=16;p.c=p.pc=p.pw=p.buf=0;p.lock=1;
+    p.fcd=60;p.fin=16;p.c=p.pc=p.pw=p.buf=0;p.lock=7;
     if(inp&MV)p.d=(inp>>4)*PI/16;else p.d+=(rnd(s)<.5?-1:1)*.9;
     for(const j of[2-2*t,3-2*t]){const o=s.p[j];if(dist(o,p)<92&&!o.stun){o.rec=max(o.rec,34);o.nocap=max(o.nocap,34);o.dash=0}}
     heat(s,t,5,i);ev(s,'skill',p.x,p.y);
@@ -355,14 +365,16 @@ const Sim=(()=>{
     if(!live){inp&=~7;press=rel=0;p.c=p.pc=0}
     const has=b.own===i,wait=p.rcv&&!has&&b.own<0&&p.h>=0&&b.last>=0&&team(b.last)===t;
     let mv=inp&MV,a=(inp>>4)*PI/16;
-    if(!wait){p.rcv=0;if(!has)p.buf=0}
-    else if(!p.stun&&!p.zz){
+    const near=!wait&&!has&&reach(s,i);
+    if(!wait){p.rcv=0;if(!has&&!(near&&p.bt))p.buf=0}
+    /* passaggio in arrivo o tasto già premuto: va da solo sulla palla */
+    if((wait||near&&(p.buf||p.c))&&!p.stun&&!p.zz){
       const fall=b.z>42?(b.vz+Math.sqrt(b.vz*b.vz+2*GRAV*b.z))/GRAV:0,lead=max(fall,clamp(dist(p,b)/8,0,24)),tx=clamp(b.x+b.vx*lead,20,L-20),ty=clamp(b.y+b.vy*lead,20,D-20);
       mv=hypot(tx-p.x,ty-p.y)>9;if(mv)a=atan2(ty-p.y,tx-p.x);
     }
     p.run=mv&&cos(a-p.d)>.9&&!p.c?min(50,p.run+1):0;
-    let sp=4*w.sp*(p.turbo?1.4:1)*(has?.91:1)*(p.c&&has?.82:1)*(p.rec?.35:1)*(1+p.run*.0032);
-    if(p.h<0&&t===1&&s.mode!=='versus')sp*=[.87,.94,1][s.lv];
+    let sp=4*w.sp*(p.turbo?1.4:1)*(has?p.h>=0?.96:.91:1)*(p.c&&has?.82:1)*(p.rec?.35:1)*(1+p.run*.0032);
+    if(p.h<0&&t===1&&s.mode!=='versus')sp*=[.74,.885,.93][s.lv];
     if(p.slide){p.vx*=.965;p.vy*=.965;if(--p.slide===0)p.rec=16}
     else if(p.dash){p.dash--;p.vx=cos(p.d)*8.4;p.vy=sin(p.d)*8.4}
     else if(p.fin){p.vx=cos(p.d)*5.9;p.vy=sin(p.d)*5.9}
@@ -378,7 +390,8 @@ const Sim=(()=>{
     }
     if(!live)return;
     if(has){
-      if(p.lock){if(!(inp&7))p.lock=0;return}
+      /* il tasto usato per rubarla non conta, salvo tenerlo premuto; gli altri rispondono subito */
+      if(p.lock){rel&=~p.lock;p.lock&=inp;if(p.grab===1)p.lock=0;inp&=~p.lock}
       if(p.fin)return;
       if(p.buf){
         const k=p.buf;p.buf=0;
@@ -389,22 +402,22 @@ const Sim=(()=>{
       const combo=(press&PA)&&(p.c||p.pc||press&(SL|SH))||(press&(SL|SH))&&p.pw;
       if(combo&&!p.fcd){feint(s,i,inp);return}
       if(p.pw){if(--p.pw===0)pass(s,i,inp,false);return}
-      if(press&PA){p.pw=4;p.c=p.pc=0;return}
+      if(press&PA){p.pw=3;p.c=p.pc=0;return}
       if(inp&SL)p.pc++;
       if(p.pc&&((rel&SL)||p.pc>=30)){pass(s,i,inp,true);return}
       if(inp&SH)p.c=min(40,p.c+1);
-      if((rel&SH)&&p.c)shoot(s,i,inp,false);
+      if(p.c&&((rel&SH)||p.h>=0&&p.c>=40))shoot(s,i,inp,false);
       return;
     }
     p.pc=p.pw=p.lock=0;
     const high=b.own<0&&b.z>16&&b.z<95&&dist(p,b)<56;
-    if((press&SH)&&high){b.last=i;p.c=1;shoot(s,i,inp,true);p.lock=1;return}
-    if(wait){
+    if((press&SH)&&high){b.last=i;p.c=1;shoot(s,i,inp,true);return}
+    if(wait||near){
       /* tasti premuti mentre la palla arriva: si gioca di prima */
-      if(press&PA)p.buf=2;
-      if(press&SL)p.buf=3;
+      if(press&PA){p.buf=2;p.bt=50}
+      if(press&SL){p.buf=3;p.bt=50}
       if(inp&SH)p.c=min(40,p.c+1);
-      if((rel&SH)&&p.c)p.buf=1;
+      if((rel&SH)&&p.c){p.buf=1;p.bt=50}
       return;
     }
     p.c=0;
@@ -412,16 +425,16 @@ const Sim=(()=>{
     if(p.slide||p.rec||p.dash)return;
     if(press&(SH|SL)){
       const foe=b.own>=0&&b.own<10&&team(b.own)!==t,ab=atan2(b.y+b.vy*4-p.y,b.x+b.vx*4-p.x);
-      if((foe||b.own<0)&&dist(p,b)<150&&cos(ab-p.d)>.35)p.d=ab;
+      if((foe||b.own<0)&&dist(p,b)<150&&(p.h>=0||cos(ab-p.d)>.35))p.d=ab;
       if(press&SL){p.slide=17;p.vx=cos(p.d)*7.6;p.vy=sin(p.d)*7.6;ev(s,'slide',p.x,p.y)}
-      else if(!p.dcd){p.dash=11;p.dcd=60;ev(s,'dash',p.x,p.y)}
+      else if(!p.dcd){p.dash=11;p.dcd=p.h>=0?38:60;ev(s,'dash',p.x,p.y)}
     }
   }
   function bodies(s,order){
     for(const i of order)for(const j of order){
       if(i===j)continue;
       const p=s.p[i],o=s.p[j],dx=o.x-p.x,dy=o.y-p.y,d=hypot(dx,dy)||1,r=(p.big?26:PR)+(o.big?26:PR),foe=team(i)!==team(j);
-      if(foe&&!o.stun&&!p.stun&&!o.fin&&d<r+5){
+      if(foe&&!o.stun&&!p.stun&&!o.fin&&!(o.safe&&s.b.own===j)&&d<r+5){
         const f=WHO[p.ch].push;
         if(p.dash){
           p.dash=0;
@@ -441,8 +454,9 @@ const Sim=(()=>{
     const b=s.b,p=s.p[i],t=team(i);
     if(b.fx==='spark'&&b.last>=0&&team(b.last)!==t){b.fx='';b.ft=0;floor_(s,i,40,b.vx*.3,b.vy*.3);b.vx*=-.3;b.vy*=-.3;ev(s,'zap',p.x,p.y);return}
     if(b.last>=0&&b.last===mate(i))heat(s,t,b.wall?12:6,b.last);
-    /* i tasti usati per rubarla non valgono come tiro o passaggio */
-    if(!p.rcv)p.lock=1;
+    /* un attimo di respiro appena presa palla */
+    if(!cpu(s,t))p.safe=36;
+    if(!p.rcv&&!p.buf&&!p.c){p.lock=p.prev&7;p.grab=14}
     b.own=i;b.last=i;b.pr=0;p.rcv=0;p.dash=0;p.slide=0;b.fx='';b.ft=0;b.wall=0;b.z=0;b.vz=0;
   }
   function goal(s,t){
@@ -461,13 +475,13 @@ const Sim=(()=>{
       let near=0;
       for(const j of order){
         const o=s.p[j];
-        if(team(j)===team(i)||o.stun||o.zz||o.nocap)continue;
+        if(team(j)===team(i)||o.stun||o.zz||o.nocap||p.safe)continue;
         const d=dist(o,b);
         if(o.slide&&d<30){p.nocap=26;take(s,j);heat(s,team(j),12,j);ev(s,'steal',b.x,b.y);return}
         if(d<27)near=max(near,o.ch===2?1.6:1);
       }
-      if(near&&!p.mag&&!p.fin){b.pr+=near;if(b.pr>=18){const j=order.filter(j=>team(j)!==team(i)&&!s.p[j].stun&&!s.p[j].zz).sort((x,y)=>dist(s.p[x],b)-dist(s.p[y],b))[0];p.nocap=28;take(s,j);heat(s,team(j),12,j);ev(s,'steal',b.x,b.y)}}
-      else b.pr=max(0,b.pr-1);
+      if(near&&!p.mag&&!p.fin){b.pr+=near;if(b.pr>=(s.mode==='versus'?30:cpu(s,team(i))?14:[70,40,32][s.lv])){const j=order.filter(j=>team(j)!==team(i)&&!s.p[j].stun&&!s.p[j].zz).sort((x,y)=>dist(s.p[x],b)-dist(s.p[y],b))[0];p.nocap=28;take(s,j);heat(s,team(j),12,j);ev(s,'steal',b.x,b.y)}}
+      else b.pr=max(0,b.pr-2);
       return;
     }
     const v=hypot(b.vx,b.vy),n=max(1,Math.ceil(v/8));
@@ -541,7 +555,7 @@ const Sim=(()=>{
     if(live&&b.own<0){
       if(b.vx*d<-5){
         const T=(gx-b.x)/b.vx;
-        if(T>0&&T<60){ty=clamp(b.y+b.vy*T,GY-GW,GY+GW);sp=s.mode!=='versus'&&t===1?[3.1,3.5,3.8][s.lv]:3.6}
+        if(T>0&&T<60){ty=clamp(b.y+b.vy*T,GY-GW,GY+GW);sp=s.mode!=='versus'&&t===1?[2.5,3.15,3.5][s.lv]:3.8}
       }else if(near<125&&hypot(b.vx,b.vy)<5){tx=clamp(b.x,t?L-120:22,t?L-22:120);ty=b.y;sp=3.4}
     }else if(live&&b.own>=0&&b.own<10&&team(b.own)!==t){
       if(near<230){tx=gx+d*24}
@@ -578,7 +592,7 @@ const Sim=(()=>{
   /* Compagni e avversari del computer: producono gli stessi comandi di una persona */
   function think(s,i){
     const p=s.p[i],b=s.b,t=team(i),d=dirOf(t),m=s.p[mate(i)],foes=[s.p[2-2*t],s.p[3-2*t]],gx=t?0:L,ox=t?L:0;
-    const lv=t===1&&s.mode!=='versus'?s.lv:1,every=[12,8,6][lv];
+    const foe=cpu(s,t),lv=foe?s.lv:1,every=(foe?[17,12,7]:[8,8,8])[lv];
     if(p.ah>0&&b.own===i){p.ah--;return p.ah?p.ai|SH:p.ai&~SH}
     p.ah=0;
     if((s.tick+i*3)%every)return p.ai&~(b.own===i?0:SH|SL);
@@ -588,13 +602,13 @@ const Sim=(()=>{
       const dg=hypot(gx-p.x,GY-p.y),open=min(dist(m,foes[0]),dist(m,foes[1]));
       if(m.call&&m.h>=0&&!m.stun)return p.ai=enc(atan2(m.y-p.y,m.x-p.x),p.ai&PA?0:PA);
       if(p.ai&(PA|SL))return p.ai=enc(p.d,0);
-      if(dg<250||dg<470&&r<[.1,.17,.24][lv]){
+      if(dg<(foe?[190,220,250][lv]:250)||dg<470&&r<(foe?[.03,.09,.14][lv]:.1)){
         const k=s.k[1-t],up=k.y>GY?-1:1,aim=up*(.25+rnd(s)*.6);
         p.ah=9+floor(rnd(s)*20);
         return p.ai=enc(atan2(aim,d),SH);
       }
       if(nf<85&&open>100&&!m.stun&&r<.42)return p.ai=enc(atan2(m.y-p.y,m.x-p.x),dist(p,m)>330?SL:PA);
-      if(nf<74&&!p.fcd&&rnd(s)<[.05,.13,.22][lv])bt=PA|SL;
+      if(nf<74&&!p.fcd&&rnd(s)<[.02,.06,.18][lv])bt=PA|SL;
       tx=gx-d*70;ty=GY+(p.y-GY)*.55;
       for(const f of foes){const ax=(f.x-p.x)*d;if(!f.stun&&ax>-10&&ax<150&&abs(f.y-p.y)<75){ty=p.y+(f.y>p.y||p.y>D-90?-1:1)*150;if(p.y<90)ty=p.y+150;tx=p.x+d*110}}
     }else{
@@ -609,8 +623,8 @@ const Sim=(()=>{
       else if(dp<=dm){
         tx=bx;ty=by;
         if(theirs){
-          if(dp>38&&dp<100&&!p.dcd&&r<[.05,.09,.14][lv]){return p.ai=enc(atan2(b.y+b.vy*5-p.y,b.x+b.vx*5-p.x),SH)}
-          if(dp<62&&r<[.03,.06,.1][lv])return p.ai=enc(atan2(by-p.y,bx-p.x),SL);
+          if(dp>38&&dp<100&&!p.dcd&&r<(foe?[.02,.05,.08][lv]:.09)){return p.ai=enc(atan2(b.y+b.vy*5-p.y,b.x+b.vx*5-p.x),SH)}
+          if(dp<62&&r<(foe?[.01,.03,.06][lv]:.05))return p.ai=enc(atan2(by-p.y,bx-p.x),SL);
         }else if(b.z>18&&b.z<90&&dist(p,b)<50&&hypot(gx-p.x,GY-p.y)<460)return p.ai=enc(atan2((rnd(s)-.5)*1.2,d),SH);
       }else{
         const o=dist(foes[0],b)>dist(foes[1],b)?foes[0]:foes[1];
@@ -629,6 +643,7 @@ const Sim=(()=>{
     if(s.hc[h])s.hc[h]--;
     if(b.own===j){activate(s,h,j);return}
     if(b.own===i||b.own===10+t||p.rcv)return;
+    if(b.own<0&&dist(p,b)<135&&dist(p,b)<dist(m,b)+40)return;
     if((inp&~s.hp[h])&PA){activate(s,h,j,90);m.prev=inp;ev(s,'switch',m.x,m.y);return}
     if(m.stun||m.zz||p.slide||p.dash)return;
     if((p.stun>12||p.zz>12)||!s.hc[h]&&dist(m,b)+75<dist(p,b))activate(s,h,j,50);
@@ -676,7 +691,7 @@ const Sim=(()=>{
     }
   }
   function finish(s){s.phase='end';s.winner=s.score[0]>s.score[1]?0:1;s.wins[s.winner]++;ev(s,'end',L/2,GY)}
-  return{L,D,GY,GW,GH,FPS,PR,PA,SH,SL,MV,WHO,SHOW,create,rematch,step,enc,team,mate};
+  return{L,D,GY,GW,GH,FPS,PR,PA,SH,SL,MV,WHO,SHOW,reach,create,rematch,step,enc,team,mate};
 })();
 
 /* ---------- Disegno: tre quarti, telecamera che segue la palla ---------- */
@@ -1112,12 +1127,12 @@ const Sound=(()=>{
 
 /* ---------- Comandi ---------- */
 const Input=(()=>{
-  const{PA,SH,SL}=Sim,down=new Set(),touch=new Map(),pads={bX:PA,bO:SH,bS:SL};
+  const{PA,SH,SL}=Sim,down=new Set(),touch=new Map(),tap={b:0},pads={bX:PA,bO:SH,bS:SL};
   const dirs={ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0],ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1]};
   const keys={KeyZ:SL,KeyJ:SL,KeyX:PA,KeyK:PA,KeyC:SH,KeyL:SH,Space:SH};
   let sid=null,ox=0,oy=0,sx=0,sy=0;
   const active=()=>!$('game').hidden&&$('over').hidden;
-  addEventListener('keydown',e=>{if(active()&&(dirs[e.code]||keys[e.code])){down.add(e.code);e.preventDefault();Sound.wake()}});
+  addEventListener('keydown',e=>{if(active()&&(dirs[e.code]||keys[e.code])){if(!e.repeat)tap.b|=keys[e.code]||0;down.add(e.code);e.preventDefault();Sound.wake()}});
   addEventListener('keyup',e=>down.delete(e.code));
   addEventListener('blur',()=>clear());
   const R=46;
@@ -1126,7 +1141,7 @@ const Input=(()=>{
     $('knob').style.transform=`translate(${sx*R}px,${sy*R}px)`;
   }
   function home(){sid=null;sx=sy=0;$('stick').style.cssText='';paint()}
-  function clear(){down.clear();touch.clear();home()}
+  function clear(){down.clear();touch.clear();tap.b=0;home()}
   $('zone').addEventListener('pointerdown',e=>{
     if(sid!==null)return;e.preventDefault();Sound.wake();
     sid=e.pointerId;[ox,oy]=at(e);sx=sy=0;
@@ -1140,16 +1155,17 @@ const Input=(()=>{
     const[px,py]=at(e);let x=(px-ox)/R,y=(py-oy)/R;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d}
     sx=x;sy=y;paint();
   }
-  /* Il pollice fra due tasti li preme entrambi; scivolando si passa dall'uno all'altro */
-  function hit(e){
-    let v=0;
-    for(const id in pads){const r=$(id).getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width*.655)v|=pads[id]}
-    return v;
+  /* Vale il tasto più vicino, anche se il pollice cade un po' fuori. Solo a metà esatta fra croce e quadrato
+     si premono entrambi (finta). Scivolando si cambia tasto quando si è ben dentro quello nuovo */
+  function hit(e,slide){
+    const q=Object.keys(pads).map(id=>{const r=$(id).getBoundingClientRect();return{v:pads[id],d:Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/r.width}}).sort((a,b)=>a.d-b.d);
+    if(q[0].d>(slide?.45:1.3))return 0;
+    return !slide&&q[1].d-q[0].d<.14&&q[1].d<.85&&!((q[0].v|q[1].v)&SH)?q[0].v|q[1].v:q[0].v;
   }
-  $('keys').addEventListener('pointerdown',e=>{e.preventDefault();Sound.wake();touch.set(e.pointerId,hit(e));paint()});
+  $('keys').addEventListener('pointerdown',e=>{e.preventDefault();Sound.wake();const v=hit(e);tap.b|=v;touch.set(e.pointerId,v);paint()});
   addEventListener('pointermove',e=>{
     if(e.pointerId===sid)move(e);
-    else if(touch.has(e.pointerId)){const v=hit(e);if(v&&v!==touch.get(e.pointerId)){touch.set(e.pointerId,v);paint()}}
+    else if(touch.has(e.pointerId)){const v=hit(e,1);if(v&&v!==touch.get(e.pointerId)){tap.b|=v;touch.set(e.pointerId,v);paint()}}
   });
   /* Joypad con disposizione standard: 0 croce, 1 cerchio, 2 quadrato */
   function joypad(){
@@ -1168,7 +1184,8 @@ const Input=(()=>{
   $('game').addEventListener('contextmenu',e=>e.preventDefault());
   $('game').addEventListener('touchmove',e=>{if($('over').hidden)e.preventDefault()},{passive:false});
   return{clear,read(){
-    let x=0,y=0,b=0;
+    /* un tocco brevissimo conta comunque */
+    let x=0,y=0,b=tap.b;tap.b=0;
     for(const k of down){if(dirs[k]){x+=dirs[k][0];y+=dirs[k][1]}b|=keys[k]||0}
     for(const v of touch.values())b|=v;
     const g=joypad();b|=g[2];if(g[0]||g[1]){x=g[0];y=g[1]}
@@ -1330,7 +1347,7 @@ const Game=(()=>{
     for(const e of s.ev)if(e.i>lastEv){lastEv=e.i;Draw.onEvent(e);Sound.play(e.k);if((e.k==='goal'||e.k==='slap')&&navigator.vibrate)navigator.vibrate(120)}
     const me=mine_(),tm=side(),own=s.b.own,keep=s.hu[role()].all&&own===10+tm;
     Draw.frame(s,view(acc/(1000/60)),me,keep?tm:-1);
-    const att=keep||own===me||s.p[me].rcv>0,lab=att?'Lancia,Passa,'+(keep?'Rinvia':'Tira'):'Scivola,'+(s.hu[role()].all?'Cambia':'Chiama')+',Contrasta';
+    const att=keep||own===me||s.p[me].rcv>0||Sim.reach(s,me),lab=att?'Lancia,Passa,'+(keep?'Rinvia':'Tira'):'Scivola,'+(s.hu[role()].all?'Cambia':'Chiama')+',Contrasta';
     if(lab!==labels){labels=lab;const q=lab.split(',');['bS','bX','bO'].forEach((id,i)=>$(id).lastElementChild.textContent=q[i])}
     $('bO').classList.toggle('full',s.fire[tm]>=100&&att);
     hud(paused);
