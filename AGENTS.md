@@ -361,7 +361,8 @@ For fun                                ← pubblica
 ├── Tabata con Angelino               (tabata/ — PWA: manifest, sw.js, icone)
 ├── Qual è il tuo superpotere?       (talenti/ — test dei talenti + 12 supereroi SVG)
 ├── Auguri di buone feste            (auguri/ — scelta + crucipuzzle.html + quietanza.html)
-└── Mezza maratona sotto 1h30         (mezza/ — PWA: manifest, sw.js, icone)
+├── Mezza maratona sotto 1h30         (mezza/ — PWA: manifest, sw.js, icone)
+└── Valigia pronta                    (valigia/ — PWA: lista spuntabile, dati solo in localStorage)
 
 Games                                  ← pubblica
 ├── TaxLingo                          (taxlingo.html)

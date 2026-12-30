@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Valigia pronta</title>
+<meta name="description" content="La lista di cosa portare in viaggio, calcolata su motivo, giorni e destinazione, con corsa e piscina sempre comprese. Si spunta, si salva e funziona senza rete.">
+<meta name="theme-color" content="#faf9f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Valigia">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f5;--paper:#fff;--ink:#1f1e1c;--ink-soft:#3d3a35;--muted:#6b675e;--line:#e8e4d8;--edge:#cfc9b8;
+  --accent:#cc785c;--accent-deep:#a85a40;--accent-soft:#f4e4dc;--warm:#f5f1e6;--gold:#c8a951;
+  --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:660px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) max(20px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 56px) max(20px,env(safe-area-inset-left))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-size:14.5px}
+.topbar a{color:var(--muted);text-decoration:none;padding:10px 0}
+body.standalone .topbar{display:none}
+h1{font:700 clamp(40px,11vw,60px)/1 var(--serif);letter-spacing:-.02em;margin:20px 0 12px}
+h1 em{font-weight:600;color:var(--accent-deep)}
+h2{font:600 21px/1.25 var(--serif);margin:0}
+.lead{color:var(--ink-soft);margin:0 0 30px;max-width:50ch}
+
+.btn{border:1px solid var(--edge);background:var(--paper);border-radius:999px;padding:11px 18px;min-height:46px;font-weight:600;font-size:15px}
+.btn.main{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;width:100%;padding:15px 22px;font-size:17px}
+.btn.small{padding:8px 15px;min-height:42px;font-size:14px}
+
+/* domande */
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font-weight:600;padding:0;margin-bottom:9px}
+.opts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.opts label{position:relative;display:grid;place-items:center;text-align:center;min-height:52px;padding:8px 6px;border:1px solid var(--edge);border-radius:14px;background:var(--paper);font-weight:500;line-height:1.2;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--accent-soft);border-color:var(--accent-deep);box-shadow:inset 0 0 0 1px var(--accent-deep);font-weight:600}
+.opts label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--muted);font-size:14px}
+.step{display:flex;align-items:center;gap:4px;flex:none}
+.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--edge);background:var(--paper);font-size:22px;line-height:1}
+.step output{min-width:44px;text-align:center;font:700 25px/1 var(--serif);font-variant-numeric:tabular-nums}
+.step button:disabled{opacity:.35;cursor:default}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;border-radius:16px;background:var(--edge);position:relative;margin:0;cursor:pointer;transition:background .15s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch:checked{background:var(--accent-deep)}
+.switch:checked::after{transform:translateX(22px)}
+.text{width:100%;font-size:17px;padding:12px 14px;border:1px solid var(--edge);border-radius:14px;background:var(--paper)}
+.text::placeholder{color:#77736a}
+
+/* la cerniera si chiude man mano che spunti */
+.zipbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 0 10px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.ziptext{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;margin-bottom:8px}
+.ziptext b{font:700 21px/1.1 var(--serif)}
+.zip{position:relative;height:24px;--p:0}
+.zip i{position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 10px)}
+.zip i:nth-child(1){top:0}.zip i:nth-child(2){bottom:0;background-position:5px 0}
+.zip u{position:absolute;inset:4px auto 4px 0;width:calc(var(--p)*100%);background:linear-gradient(#a88a35,#a88a35) 0 50%/100% 2px no-repeat,repeating-linear-gradient(90deg,var(--gold) 0 5px,#e3cd8c 5px 10px);transition:width .25s}
+.zip u::before{content:'';position:absolute;left:0;right:0;top:-4px;height:4px;background:var(--bg)}
+.zip u::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--bg)}
+.zip s{position:absolute;top:0;left:calc(var(--p)*(100% - 30px));width:30px;height:24px;border-radius:6px 12px 12px 6px;background:var(--ink);transition:left .25s}
+.zip s::after{content:'';position:absolute;left:9px;top:9px;width:12px;height:6px;border-radius:3px;background:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-deep)}
+.sec{margin-top:30px}
+.sec header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sec header span{color:var(--muted);font-size:14.5px;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+li label{flex:1;display:flex;align-items:center;gap:14px;min-height:54px;padding:9px 0;cursor:pointer}
+li input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid #8f897a;border-radius:9px;background:var(--paper);cursor:pointer}
+li input:checked{border-color:var(--accent-deep);background:var(--accent-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
+li .t{flex:1;overflow-wrap:anywhere}
+li .t small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+li .q{flex:none;font:700 19px/1 var(--serif);font-variant-numeric:tabular-nums}
+li:has(:checked) .t,li:has(:checked) .q{color:var(--muted)}
+li:has(:checked) .n{text-decoration:line-through}
+.todo li:has(:checked){display:none}
+.del{display:none;border:0;background:none;color:#a03325;font-weight:600;font-size:14.5px;min-height:46px;padding:0 0 0 14px}
+.edit .del{display:block}
+.add{display:flex;gap:8px;margin-top:12px}
+.add .text{flex:1;padding:10px 14px}
+.keep{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;min-height:44px;cursor:pointer}
+.keep input{width:22px;height:22px;accent-color:var(--accent-deep)}
+.done{background:var(--warm);border-radius:18px;padding:20px;margin-top:20px}
+.done p{margin:6px 0 0;color:var(--ink-soft)}
+.foot{margin-top:40px;color:var(--muted);font-size:14.5px}
+.say{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:90vw;z-index:9}
+dialog{border:0;border-radius:20px;padding:24px;max-width:min(400px,88vw);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(31,30,28,.5)}
+dialog p,dialog ol{color:var(--ink-soft)}
+dialog .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="/">angelodistani.com</a>
+    <button class="btn small" id="install">Installa l'app</button>
+  </div>
+
+  <main id="ask">
+    <h1>Valigia <em>pronta</em></h1>
+    <p class="lead">Rispondi e la lista si fa da sola, con le quantità giuste. Corsa e piscina ci sono sempre.</p>
+    <form id="form">
+      <fieldset><legend>Perché parti</legend><div class="opts">
+        <label><input type="radio" name="why" value="lavoro">Lavoro</label>
+        <label><input type="radio" name="why" value="vacanza">Vacanza</label>
+      </div></fieldset>
+      <fieldset><legend>Dove vai</legend><div class="opts">
+        <label><input type="radio" name="where" value="mare">Mare</label>
+        <label><input type="radio" name="where" value="montagna">Montagna</label>
+        <label><input type="radio" name="where" value="altro">Città o altro</label>
+      </div></fieldset>
+      <fieldset><legend>Che tempo farà</legend><div class="opts">
+        <label><input type="radio" name="temp" value="caldo">Caldo</label>
+        <label><input type="radio" name="temp" value="mite">Mite</label>
+        <label><input type="radio" name="temp" value="freddo">Freddo</label>
+      </div></fieldset>
+      <fieldset><legend>Come viaggi</legend><div class="opts">
+        <label><input type="radio" name="by" value="aereo">Aereo</label>
+        <label><input type="radio" name="by" value="treno">Treno</label>
+        <label><input type="radio" name="by" value="auto">Auto</label>
+      </div></fieldset>
+      <fieldset>
+        <legend>Quanto e come</legend>
+        <div class="row"><span id="lDays">Giorni fuori</span><span class="step" data-k="days" role="group" aria-labelledby="lDays"></span></div>
+        <div class="row"><span id="lRun">Corse<small>Una ogni due giorni, se non cambi</small></span><span class="step" data-k="run" role="group" aria-labelledby="lRun"></span></div>
+        <div class="row"><span id="lSwim">Nuotate in piscina<small>Una ogni tre giorni, se non cambi</small></span><span class="step" data-k="swim" role="group" aria-labelledby="lSwim"></span></div>
+        <label class="row"><span>Potrò lavare i vestiti<small>Così bastano cambi per cinque giorni</small></span><input class="switch" type="checkbox" role="switch" name="wash"></label>
+        <label class="row"><span>Vado all'estero</span><input class="switch" type="checkbox" role="switch" name="abroad"></label>
+      </fieldset>
+      <fieldset><legend><label for="place">Nome del viaggio, se vuoi</label></legend>
+        <input class="text" id="place" name="place" maxlength="40" autocomplete="off" placeholder="Per esempio: Milano, riunione"></fieldset>
+      <button class="btn main" id="go">Prepara la lista</button>
+    </form>
+  </main>
+
+  <main id="list" hidden>
+    <h1 id="title" tabindex="-1"></h1>
+    <p class="lead" id="sum" style="margin-bottom:14px"></p>
+    <div class="zipbar">
+      <div class="ziptext"><b id="count" aria-live="polite"></b><span id="left"></span></div>
+      <div class="zip" id="zip" aria-hidden="true"><i></i><i></i><u></u><s></s></div>
+    </div>
+    <div class="tools">
+      <button class="btn small" id="only" aria-pressed="false">Solo quello che manca</button>
+      <button class="btn small" id="edit" aria-pressed="false">Togli voci</button>
+      <button class="btn small" id="change">Cambia risposte</button>
+      <button class="btn small" id="share">Manda la lista</button>
+    </div>
+    <div class="done" id="done" hidden><h2>Valigia chiusa</h2><p>C'è tutto. Al ritorno azzera le spunte e ricontrolla di non lasciare niente in albergo.</p></div>
+    <div id="secs"></div>
+    <section class="sec">
+      <header><h2>Aggiungi una cosa tua</h2></header>
+      <form class="add" id="add"><input class="text" id="what" maxlength="60" autocomplete="off" aria-label="Cosa aggiungere" placeholder="Cosa ti serve ancora?"><button class="btn">Aggiungi</button></form>
+      <label class="keep"><input type="checkbox" id="keep" checked>Ricordala anche nei prossimi viaggi</label>
+    </section>
+    <div class="tools" style="margin-top:34px">
+      <button class="btn small" id="clear">Azzera le spunte</button>
+      <button class="btn small" id="new">Nuovo viaggio</button>
+    </div>
+    <p class="foot">La lista resta salvata su questo telefono e funziona anche senza rete.</p>
+  </main>
+</div>
+<div class="say" id="say" role="status" hidden></div>
+<dialog id="sheet" aria-labelledby="sheetT">
+  <h2 id="sheetT">Installa Valigia pronta</h2><ol id="steps"></ol>
+  <form method="dialog"><button class="btn">Ho capito</button></form>
+</dialog>
+<dialog id="sure" aria-labelledby="sureT">
+  <h2 id="sureT"></h2><p id="sureP"></p>
+  <form method="dialog" class="acts"><button class="btn" value="si" id="sureY" style="background:var(--accent-deep);border-color:var(--accent-deep);color:#fff"></button><button class="btn" value="no">Annulla</button></form>
+</dialog>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const month=new Date().getMonth(),season=month>4&&month<9?'caldo':month<2||month>9?'freddo':'mite';
+const fresh=()=>({why:'lavoro',where:'altro',temp:season,by:'treno',days:3,run:2,swim:1,autoRun:true,autoSwim:true,wash:false,autoWash:true,abroad:false,place:''});
+
+/* st: risposte, spunte, voci tolte, aggiunte solo per questo viaggio. mine: aggiunte valide sempre */
+let st=load('valigia-viaggio',null)||{trip:fresh(),done:{},off:{},extra:[],on:false},mine=load('valigia-mie',[]);
+const store=()=>{save('valigia-viaggio',st);save('valigia-mie',mine)};
+
+/* ---------- Che cosa serve ---------- */
+function plan(t){
+  const D=t.days,W=t.wash?Math.min(D,5):D,job=t.why==='lavoro',sea=t.where==='mare',mount=t.where==='montagna',hot=t.temp==='caldo',cold=t.temp==='freddo',fly=t.by==='aereo',sleep=D>1;
+  const beach=sea&&!cold,run=t.wash?Math.min(t.run,3):t.run,swim=t.swim,out=[];
+  const sec=(name,...items)=>out.push({name,items:items.filter(Boolean).map(([id,n,q,note])=>({id,n,q:q||0,note}))});
+  sec('Documenti e soldi',
+    ['id',t.abroad?'Passaporto o carta d\'identità valida per l\'estero':'Carta d\'identità'],
+    ['tess','Tessera sanitaria'],
+    ['carte','Carte e un po\' di contanti'],
+    t.by==='auto'&&['pat','Patente e libretto'],
+    t.by!=='auto'&&['big',fly?'Carta d\'imbarco':'Biglietto del treno'],
+    sleep&&['pren','Prenotazione dell\'alloggio'],
+    t.abroad&&['assic','Assicurazione di viaggio'],
+    ['chiavi','Chiavi di casa']);
+  sec('Corsa',...(t.run?[
+    ['rsc','Scarpe da running'],
+    ['rma',cold?'Maglie da corsa a maniche lunghe':'Maglie da corsa',run],
+    ['rpa',cold?'Pantaloni lunghi da corsa':'Pantaloncini da corsa',Math.max(1,Math.ceil(run/(cold?2:1)))],
+    ['rca','Calze da running',run],
+    cold&&['rgi','Giacca antivento, guanti e fascia per correre'],
+    hot&&['rcp','Cappellino per correre'],
+    ['rgps','Orologio sportivo e caricatore'],
+    ['rsa','Sacca per i panni sudati']]:[]));
+  sec('Piscina',...(swim?[
+    ['pco','Costume da nuoto',swim>2?2:1],
+    ['pcu','Cuffia'],['poc','Occhialini'],
+    ['pci','Ciabatte',0,beach?'Vanno bene anche per la spiaggia':''],
+    ['pas','Accappatoio o telo in microfibra'],
+    ['plu','Lucchetto per l\'armadietto'],
+    ['psa','Sacca impermeabile per il bagnato']]:[]));
+  const shirts=job?W:0,free=job?Math.max(1,Math.ceil(W/2)):W;
+  sec('Vestiti',
+    ['mut','Mutande',W+1],
+    ['cal','Calze',beach&&hot&&!job?Math.ceil(W/2):W],
+    job&&['cam','Camicie',shirts],
+    job&&['abi','Abito o giacca con pantaloni',D>4?2:1],
+    job&&['cra','Cravatta e cintura'],
+    job&&['sce','Scarpe eleganti'],
+    ['mag',job?'Magliette per il tempo libero':'Magliette',free],
+    hot&&['pco2','Pantaloncini',Math.max(1,Math.ceil(free/2))],
+    ['pan',job?'Pantaloni comodi':'Pantaloni lunghi',hot?1:Math.max(1,Math.ceil(free/3))],
+    !job&&D>2&&['usc','Qualcosa di carino per la sera'],
+    !hot&&['fel',cold?'Maglioni':'Felpa o maglione',cold?Math.max(1,Math.min(3,Math.ceil(W/3))):1],
+    cold&&['gia','Giaccone'],
+    cold&&['sci','Berretto, sciarpa e guanti'],
+    t.temp==='mite'&&['gil','Giacca leggera'],
+    hot&&['fre','Una felpa per la sera e l\'aria condizionata'],
+    ['sco','Scarpe comode',0,job?'':'Quelle ai piedi vanno bene'],
+    sleep&&['pig','Pigiama'],
+    ['omb','Ombrello pieghevole']);
+  if(beach)sec('Mare',
+    ['mco','Costumi da spiaggia',D>2?2:1],['mte','Telo mare'],!swim&&['mci','Ciabatte'],
+    ['mcr','Crema solare',0,fly?'In cabina solo flaconi fino a 100 ml':''],['mdo','Doposole'],
+    ['moc','Occhiali da sole'],['mca','Cappello'],['mbo','Borsa da spiaggia']);
+  if(mount)sec('Montagna',
+    ['nsc','Scarponi o scarpe da trekking'],['nca','Calze da trekking',Math.max(1,Math.min(3,Math.ceil(D/2)))],
+    ['nza','Zaino da giornata'],['nbo','Borraccia'],['npi','Pile'],
+    ['nan','Giacca impermeabile'],cold&&['nte','Maglie termiche',Math.max(1,Math.min(3,Math.ceil(D/2)))],
+    ['ncr','Crema solare e burrocacao'],['noc','Occhiali da sole'],['nve','Cerotti per le vesciche']);
+  if(job)sec('Lavoro',
+    ['lpc','Computer e caricatore'],['lcu','Cuffie con microfono'],['lad','Adattatore per lo schermo'],
+    ['lba','Badge o tesserino'],['lqu','Quaderno e penna'],['lri','Ricevute: una busta per la nota spese']);
+  sec('Tecnologia',
+    ['tel','Telefono e caricatore'],['pow','Batteria esterna',0,fly?'Va nel bagaglio a mano, non in stiva':''],
+    !job&&['cuf','Cuffie'],t.abroad&&['ada','Adattatore per le prese'],t.by==='auto'&&['tau','Caricatore per l\'auto']);
+  sec('Bagno e salute',
+    sleep&&['spa','Spazzolino e dentifricio'],['deo','Deodorante'],
+    (sleep||t.swim>0)&&['sha','Bagnoschiuma e shampoo',0,fly?'In cabina solo flaconi fino a 100 ml':t.swim?'Servono anche in piscina':''],
+    sleep&&['ras','Rasoio'],['med','Medicine personali'],['cer','Cerotti e antidolorifico']);
+  sec('Prima di uscire',
+    fly&&['che','Check-in online'],
+    ['rif','Buttare la spazzatura'],D>3&&['fri','Svuotare il frigo'],
+    ['gas','Chiudere gas, acqua e finestre'],D>2&&['ter',hot?'Spegnere il condizionatore':'Abbassare il riscaldamento'],
+    (job?D>2:D>1)&&['aut','Risposta automatica alle email'],
+    t.by==='auto'&&['ben','Benzina e pressione delle gomme'],
+    ['map',t.run?'Trovare un percorso per correre'+(t.swim?' e una piscina aperta':''):t.swim?'Trovare una piscina aperta':'Scaricare le mappe']);
+  const own=[...mine,...st.extra];
+  if(own.length)out.push({name:'Cose tue',own:true,items:own.map(x=>({id:x.id,n:x.n,q:0}))});
+  return out.map(s=>({...s,items:s.items.filter(i=>!st.off[i.id])})).filter(s=>s.items.length);
+}
+
+/* ---------- Domande ---------- */
+const form=$('form'),LIM={days:[1,30],run:[0,30],swim:[0,30]},WORD={days:'giorni',run:'corse',swim:'nuotate'};
+const auto=()=>{const t=st.trip;if(t.autoRun)t.run=Math.ceil(t.days/2);if(t.autoSwim)t.swim=Math.ceil(t.days/3);t.run=Math.min(t.run,t.days);t.swim=Math.min(t.swim,t.days);if(t.autoWash)t.wash=t.days>7};
+const steps={};
+document.querySelectorAll('.step').forEach(box=>{
+  const k=box.dataset.k,b=(d,l)=>{const n=el('button','',d<0?'\u2212':'+');n.type='button';n.setAttribute('aria-label',l+' '+WORD[k]);n.onclick=()=>{st.trip[k]+=d;if(k==='run')st.trip.autoRun=false;if(k==='swim')st.trip.autoSwim=false;auto();show();store()};return n};
+  const o=el('output'),a=b(-1,'Meno'),z=b(1,'Più');box.append(a,o,z);steps[k]=[a,o,z];
+});
+function show(){
+  const t=st.trip;
+  for(const k in steps){const[a,o,z]=steps[k];o.textContent=t[k];a.disabled=t[k]<=LIM[k][0];z.disabled=t[k]>=(k==='days'?LIM[k][1]:t.days)}
+  for(const k of['why','where','temp','by'])form.elements[k].value=t[k];
+  form.wash.checked=t.wash;form.abroad.checked=t.abroad;form.place.value=t.place;
+}
+form.addEventListener('change',e=>{
+  const n=e.target.name,t=st.trip;if(!n)return;
+  t[n]=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();if(n==='wash')t.autoWash=false;store();
+});
+form.onsubmit=e=>{e.preventDefault();st.trip.place=form.place.value.trim();st.on=true;store();draw();go('list')};
+
+/* ---------- Lista ---------- */
+function go(v){
+  $('ask').hidden=v!=='ask';$('list').hidden=v!=='list';scrollTo(0,0);
+  if(v==='ask'){$('go').textContent=st.on?'Aggiorna la lista':'Prepara la lista';show()}else $('title').focus({preventScroll:true});
+}
+function draw(){
+  const t=st.trip,g=t.days===1?'1 giorno':t.days+' giorni';
+  $('title').textContent=t.place||(t.why==='lavoro'?'Trasferta':'Vacanza');
+  const parts=[g,t.why==='lavoro'?'lavoro':'vacanza',{mare:'mare',montagna:'montagna',altro:'città o altro'}[t.where],t.by,t.run===1?'1 corsa':t.run+' corse',t.swim===1?'1 nuotata':t.swim+' nuotate'];
+  $('sum').textContent=parts.join(', ')+'.';
+  $('secs').replaceChildren(...plan(t).map(s=>{
+    const box=el('section','sec'),h=el('header');h.append(el('h2','',s.name),el('span'));
+    const ul=el('ul');
+    for(const i of s.items){
+      const li=el('li'),l=el('label'),c=el('input'),x=el('span','t'),d=el('button','del','Togli');
+      c.type='checkbox';c.checked=!!st.done[i.id];c.onchange=()=>{if(c.checked)st.done[i.id]=1;else delete st.done[i.id];store();tally()};
+      x.append(el('span','n',i.n));if(i.note)x.append(el('small','',i.note));
+      l.append(c,x);if(i.q>1){const q=el('span','q',i.q);l.append(q)}
+      d.setAttribute('aria-label','Togli '+i.n);
+      d.onclick=()=>{if(s.own){mine=mine.filter(m=>m.id!==i.id);st.extra=st.extra.filter(m=>m.id!==i.id)}else st.off[i.id]=1;delete st.done[i.id];store();draw()};
+      li.append(l,d);ul.append(li);
+    }
+    box.append(h,ul);return box;
+  }));
+  if(Object.keys(st.off).length&&$('list').classList.contains('edit')){
+    const b=el('button','btn small','Rimetti le voci tolte');b.style.marginTop='22px';b.onclick=()=>{st.off={};store();draw()};$('secs').append(b);
+  }
+  tally();
+}
+function tally(){
+  let n=0,d=0;
+  for(const s of document.querySelectorAll('#secs .sec')){
+    const c=[...s.querySelectorAll('input')],k=c.filter(x=>x.checked).length;n+=c.length;d+=k;
+    s.querySelector('header span').textContent=k===c.length?'Fatto':k+' di '+c.length;
+    s.hidden=$('secs').classList.contains('todo')&&k===c.length;
+  }
+  $('zip').style.setProperty('--p',n?d/n:0);
+  $('count').textContent=n&&d===n?'Tutto pronto':d+' di '+n;
+  $('left').textContent=d===n?'':n-d===1?'Ne manca una':'Ne mancano '+(n-d);
+  $('done').hidden=!n||d!==n;
+}
+const flip=(b,box,c)=>{const v=box.classList.toggle(c);b.setAttribute('aria-pressed',v);return v};
+$('only').onclick=()=>{flip($('only'),$('secs'),'todo');tally()};
+$('edit').onclick=()=>{$('edit').textContent=flip($('edit'),$('list'),'edit')?'Ho finito':'Togli voci';draw()};
+$('change').onclick=()=>go('ask');
+$('add').onsubmit=e=>{
+  e.preventDefault();const v=$('what').value.trim();if(!v)return;
+  const x={id:'x'+Date.now().toString(36),n:v};($('keep').checked?mine:st.extra).push(x);$('what').value='';store();draw();say('Aggiunta fra le cose tue');
+};
+let timer;const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('say').hidden=true,2200)};
+function sure(t,p,y,f){$('sureT').textContent=t;$('sureP').textContent=p;$('sureY').textContent=y;const d=$('sure');d.returnValue='';d.onclose=()=>{if(d.returnValue==='si')f()};d.showModal()}
+$('clear').onclick=()=>sure('Azzero le spunte?','Le voci restano, tornano tutte da spuntare.','Azzera',()=>{st.done={};store();draw();scrollTo(0,0)});
+$('new').onclick=()=>sure('Cominci un altro viaggio?','Questa lista si cancella. Le cose tue da ricordare restano.','Nuovo viaggio',()=>{st={trip:fresh(),done:{},off:{},extra:[],on:false};auto();store();go('ask')});
+$('share').onclick=async()=>{
+  const text=$('title').textContent+' ('+$('sum').textContent.slice(0,-1)+')\n\n'+plan(st.trip).map(s=>s.name.toUpperCase()+'\n'+s.items.map(i=>(st.done[i.id]?'[x] ':'[ ] ')+i.n+(i.q>1?' x'+i.q:'')).join('\n')).join('\n\n');
+  if(navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);say('Lista copiata')}catch(e){say('Non riesco a copiare la lista')}
+};
+auto();if(st.on){draw();go('list')}else go('ask');
+
+/* ---------- Installazione come app ---------- */
+let deferred=null;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.body.classList.add('standalone');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+addEventListener('appinstalled',()=>{$('install').hidden=true});
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('steps').append(...(ios?['Apri questa pagina in Safari.','Tocca Condividi, il quadrato con la freccia in su.','Scegli Aggiungi alla schermata Home e conferma.']:['Apri il menu del browser.','Scegli Installa app oppure Aggiungi a schermata Home.']).map(t=>el('li','',t)));
+$('steps').querySelectorAll('li').forEach(l=>l.style.cssText='display:list-item;border:0;padding:4px 0');
+$('steps').style.paddingLeft='20px';
+$('install').onclick=()=>{if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null})}else $('sheet').showModal()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.Valigia={plan:t=>plan({...fresh(),...t})};
+})();
+</script>
+</body>
+</html>
